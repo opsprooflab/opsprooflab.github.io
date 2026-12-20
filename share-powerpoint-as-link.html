@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to share a PowerPoint as a link instead of an attachment</title>
+<meta name="description" content="Save the deck to OneDrive or Google Drive, copy a view link, test it in a private window, and send it with one clear line. Plus: when to rebuild the deck as a web page.">
+<link rel="canonical" href="https://opsprooflab.github.io/share-powerpoint-as-link.html">
+<meta property="og:title" content="How to share a PowerPoint as a link, not an attachment">
+<meta property="og:description" content="5 steps, a message to copy, and three kinds of link compared.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://opsprooflab.github.io/share-powerpoint-as-link.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to share a PowerPoint as a link instead of an attachment", "description": "Save the deck online, create a view link, test it, and send it with one clear line. For decks people read alone, rebuild the content as a web page.", "step": [{"@type": "HowToStep", "name": "Save the deck to the cloud first", "text": "A link can only point at a file that lives online. In PowerPoint, save the deck to OneDrive or SharePoint. If you use Google, upload the .pptx to Google Drive, where it opens in Google Slides."}, {"@type": "HowToStep", "name": "Create the link and choose who can open it", "text": "In PowerPoint: Share, then Copy link, then pick who the link works for. In Google Slides: Share, then General access, then \"Anyone with the link\". Choose view-only unless you want people to edit."}, {"@type": "HowToStep", "name": "Open the link the way your reader will", "text": "Paste the link into a private browser window, and open it on your phone. If it asks you to sign in, or the text is too small to read without zooming, your reader will hit the same wall."}, {"@type": "HowToStep", "name": "Send the link with one line that says what to do", "text": "Lead with the action you need and when you need it. Put the link on its own line. Use the message below as a starting point."}, {"@type": "HowToStep", "name": "For decks people read alone, rebuild it as a web page", "text": "A shared deck is still a deck: slide-shaped, made for a projector. If the reader will go through it alone on a phone, turn the content into a web page and send that link instead."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can someone open a shared PowerPoint link without a Microsoft account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you set the link to work for anyone. If your organisation limits sharing to people inside the company, outside readers will be asked to sign in, so test the link in a private window before you send it."}}, {"@type": "Question", "name": "Will my animations and fonts survive?", "acceptedAnswer": {"@type": "Answer", "text": "In PowerPoint for the web and in Google Slides, most simple animations play, but custom fonts and complex effects can be replaced or dropped. Open the link yourself and click through every slide before you send it."}}, {"@type": "Question", "name": "Can I update the deck after I have sent the link?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. That is the main reason to send a link: the address stays the same and readers always see the latest version, so there is no \"final_v3\" attachment to chase."}}, {"@type": "Question", "name": "Is a link safer than an attachment?", "acceptedAnswer": {"@type": "Answer", "text": "It gives you more control. You can switch a link to view-only, limit it to named people, or turn it off later. An attachment, once sent, is out of your hands."}}]}</script>
+<style>
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.045)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(14px,4vw,32px);background:#07080cf2;border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:18px;letter-spacing:-.02em}header b span{color:var(--lime)}
+header a.cta,.cta{display:inline-block;padding:9px 18px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) clamp(16px,4vw,24px) 64px}
+.eye{color:var(--pink);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-weight:900;font-size:clamp(30px,5.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 18px;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(22px,3.4vw,28px);line-height:1.2;margin:44px 0 12px}
+p{margin:0 0 14px}
+ul.pl{margin:0 0 14px 22px}ul.pl li{margin-bottom:6px}
+.answer{border:1px solid var(--lime);border-radius:14px;padding:16px 18px;background:rgba(198,255,61,.07)}
+.answer b{color:var(--lime)}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px 14px 62px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:9px;background:var(--lime);color:#07080c;font-weight:900;display:grid;place-items:center}
+ol.steps b{display:block;font-size:18px}
+pre{white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:14px 16px;font:14.5px/1.6 ui-monospace,Consolas,monospace;color:#e9ecf3;margin:10px 0 6px}
+.copy{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:700}
+td:first-child{font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer}
+details p{margin:10px 0 2px;color:#dfe3ec}
+.end{margin-top:44px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);text-align:center}
+.end p{color:var(--mut)}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.toc a{padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+footer{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,24px) 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/course.html">Free course</a></header>
+<main>
+<div class="eye">Guide · 5 steps</div>
+<h1>How to share a PowerPoint as a link instead of an attachment</h1>
+<div class="answer"><p style="margin:0"><b>Short answer:</b> save the deck to OneDrive or Google Drive, use <b>Share → Copy link</b>, set the link so your reader can view it, and test it in a private browser window before you send it. If people will read the deck on their own instead of watching you present it, go one step further and rebuild the content as a web page.</p></div>
+
+<h2>The 5 steps</h2>
+<ol class="steps">
+<li><b>Save the deck to the cloud first</b>A link can only point at a file that lives online. In PowerPoint, save the deck to OneDrive or SharePoint. If you use Google, upload the .pptx to Google Drive, where it opens in Google Slides.</li>
+<li><b>Create the link and choose who can open it</b>In PowerPoint: Share, then Copy link, then pick who the link works for. In Google Slides: Share, then General access, then "Anyone with the link". Choose view-only unless you want people to edit.</li>
+<li><b>Open the link the way your reader will</b>Paste the link into a private browser window, and open it on your phone. If it asks you to sign in, or the text is too small to read without zooming, your reader will hit the same wall.</li>
+<li><b>Send the link with one line that says what to do</b>Lead with the action you need and when you need it. Put the link on its own line. Use the message below as a starting point.</li>
+<li><b>For decks people read alone, rebuild it as a web page</b>A shared deck is still a deck: slide-shaped, made for a projector. If the reader will go through it alone on a phone, turn the content into a web page and send that link instead.</li>
+</ol>
+<p style="margin-top:14px">Step 5 has its own guide: <a href="/turn-powerpoint-into-web-page-with-ai.html">How to turn a PowerPoint into a web page with AI</a>.</p>
+
+<h2>A message you can copy</h2>
+<pre id="prompt">Hi [name],
+
+Here is the [proposal / report / update] as a link, so it opens on your phone with nothing to download:
+[paste your link]
+
+What I need from you: [one decision or action] by [date].
+The link always shows the latest version, so there is no need to keep a copy.</pre>
+<button class="copy" id="copy">Copy the message</button>
+
+<h2>Three kinds of link, compared</h2>
+<div class="tw"><table>
+<tr><th></th><th>PowerPoint link (OneDrive)</th><th>Google Slides link</th><th>Web page link</th></tr>
+<tr><td>What the reader sees</td><td>Your slides in a browser viewer</td><td>Your slides in a browser viewer</td><td>A page built for the screen it is on</td></tr>
+<tr><td>On a phone</td><td>Slide-shaped, pinch and zoom</td><td>Slide-shaped, pinch and zoom</td><td>Fits the screen, made to tap</td></tr>
+<tr><td>Sign-in</td><td>Depends on your sharing setting</td><td>Depends on your sharing setting</td><td>None for a public page</td></tr>
+<tr><td>Editing together</td><td>Yes</td><td>Yes</td><td>No, one author publishes</td></tr>
+<tr><td>Best for</td><td>Teams already on Microsoft 365</td><td>Teams already on Google Workspace</td><td>Proposals and reports people read alone</td></tr>
+</table></div>
+
+<h2>Questions people ask</h2>
+<details><summary>Can someone open a shared PowerPoint link without a Microsoft account?</summary><p>Yes, if you set the link to work for anyone. If your organisation limits sharing to people inside the company, outside readers will be asked to sign in, so test the link in a private window before you send it.</p></details>
+<details><summary>Will my animations and fonts survive?</summary><p>In PowerPoint for the web and in Google Slides, most simple animations play, but custom fonts and complex effects can be replaced or dropped. Open the link yourself and click through every slide before you send it.</p></details>
+<details><summary>Can I update the deck after I have sent the link?</summary><p>Yes. That is the main reason to send a link: the address stays the same and readers always see the latest version, so there is no "final_v3" attachment to chase.</p></details>
+<details><summary>Is a link safer than an attachment?</summary><p>It gives you more control. You can switch a link to view-only, limit it to named people, or turn it off later. An attachment, once sent, is out of your hands.</p></details>
+
+<div class="end">
+<h2 style="margin-top:0">Want to go past slides?</h2>
+<p>The course shows how to turn decks, reports and proposals into web pages with AI. All 23 lessons are free on the course map.</p>
+<p><a class="cta" href="/course.html">Start lesson 1</a></p>
+<p style="margin-top:14px"><a href="https://youtube.com/shorts/2lDaCySKFp0">Watch "from attachment to link" in 26 seconds on YouTube</a></p>
+<p style="margin-top:14px">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>.</p>
+</div>
+</main>
+<footer><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · <a href="/terms.html">Terms, privacy &amp; refunds</a> · Updated 2026-12-10</footer>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

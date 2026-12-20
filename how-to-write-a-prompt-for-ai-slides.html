@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to write a prompt for AI slides: 5 lines that matter, and a prompt to copy</title>
+<meta name="description" content="A good prompt for AI slides answers five questions: who reads it, what they should do, what material to use, the rules for each slide, and the format. Copy the prompt and compare vague and clear lines.">
+<link rel="canonical" href="https://opsprooflab.github.io/how-to-write-a-prompt-for-ai-slides.html">
+<meta property="og:title" content="How to write a prompt for AI slides">
+<meta property="og:description" content="5 steps, a prompt to copy, and vague lines next to clear ones.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://opsprooflab.github.io/how-to-write-a-prompt-for-ai-slides.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to write a prompt for AI slides", "description": "Five lines that turn a vague request into a usable deck from ChatGPT, Gemini or Claude.", "step": [{"@type": "HowToStep", "name": "Name the reader", "text": "One line: who will read the deck, and what they already know. “Plant managers who know the line but not the budget” gives the AI something to write for. “Make it professional” does not."}, {"@type": "HowToStep", "name": "Say what they should do afterwards", "text": "Approve a budget, pick an option, book a call. One decision only. The AI then knows which slide is the important one and what can go."}, {"@type": "HowToStep", "name": "Paste your own material", "text": "Notes, figures, an old deck's text. Without it the AI fills the gaps with general statements. Add one line: use only what is in my notes, and write “not found” when something is missing."}, {"@type": "HowToStep", "name": "Set the slide rules", "text": "How many slides, one idea per slide, the title as a full sentence that states the takeaway, three short lines at most. These are the rules that stop the wall of bullets."}, {"@type": "HowToStep", "name": "Name the format you want back", "text": "Ask for an outline first and check it. Then ask for the final form by name: slide text to paste, a .pptx file if your AI app can make one, or one HTML file that opens in any browser."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long should a prompt for AI slides be?", "acceptedAnswer": {"@type": "Answer", "text": "Long enough to answer five questions: who reads it, what they should do, what material to use, what rules each slide follows, and what format you want back. That is usually 8 to 12 lines plus your notes. Extra adjectives such as modern or stunning change very little."}}, {"@type": "Question", "name": "Should I ask for the outline or the finished slides first?", "acceptedAnswer": {"@type": "Answer", "text": "The outline. It is quick to read and quick to fix. If a slide is in the wrong place, you move one line instead of redoing a finished deck. Once the outline is right, ask for the slides in the same chat."}}, {"@type": "Question", "name": "How do I stop the AI from making up numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the numbers yourself and say: use only what is in my notes, and write “not found” when a number is missing. If you let it search the web, ask for a source link and a date next to every figure, then open the links and check."}}, {"@type": "Question", "name": "Does the same prompt work in ChatGPT, Gemini and Claude?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, because it is plain language and not tied to one tool. The results differ in layout and in which file types the app can hand back, so name the format and keep the first answer as a draft."}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:calc(50%/var(--n,5));top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 100%/var(--n,5));transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font:.82em/1.55 ui-monospace,Consolas,monospace;color:#e9ecf3}
+.copy{align-self:flex-start;flex:none}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+</style>
+</head>
+<body style="--n:6">
+<header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/course.html">Free course</a></header>
+<nav class="route" id="route" aria-label="The six stops on this page"><i class="fill"></i><button data-i="0"><b>1</b><span>Answer</span></button><button data-i="1"><b>2</b><span>Steps</span></button><button data-i="2"><b>3</b><span>Prompt</span></button><button data-i="3"><b>4</b><span>Compare</span></button><button data-i="4"><b>5</b><span>Questions</span></button><button data-i="5"><b>6</b><span>Next</span></button></nav>
+<div class="top"><div class="eye">GUIDE · 5 STEPS</div><h1>How to write a prompt for AI slides</h1></div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>Short answer:</b> tell the AI five things: <b>who reads it</b>, <b>what they should do afterwards</b>, <b>your own material</b>, <b>the rules for each slide</b> and <b>the format you want back</b>. Ask for the outline first, fix it, then ask for the slides. It works the same way in ChatGPT, Gemini and Claude.</p></div>
+ <div class="go"><button data-go="1">Follow the 5 steps<small>one at a time</small></button><button data-go="2">Copy the prompt<small>ready to paste</small></button><button data-go="3">Vague or clear?<small>five lines side by side</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>The 5 steps</h2><div class="nums" data-group="step"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div><div class="one"><div class="card"><h3>Name the reader</h3><p>One line: who will read the deck, and what they already know. “Plant managers who know the line but not the budget” gives the AI something to write for. “Make it professional” does not.</p></div><div class="card"><h3>Say what they should do afterwards</h3><p>Approve a budget, pick an option, book a call. One decision only. The AI then knows which slide is the important one and what can go.</p></div><div class="card"><h3>Paste your own material</h3><p>Notes, figures, an old deck's text. Without it the AI fills the gaps with general statements. Add one line: use only what is in my notes, and write “not found” when something is missing.</p></div><div class="card"><h3>Set the slide rules</h3><p>How many slides, one idea per slide, the title as a full sentence that states the takeaway, three short lines at most. These are the rules that stop the wall of bullets.</p></div><div class="card"><h3>Name the format you want back</h3><p>Ask for an outline first and check it. Then ask for the final form by name: slide text to paste, a .pptx file if your AI app can make one, or one HTML file that opens in any browser.</p></div></div></section>
+<section class="pg" id="s-3"><h2>A prompt you can copy</h2><p>Replace the parts in square brackets. Everything else can stay.</p><pre id="prompt">Write a slide deck from the notes below.
+
+Reader: [who will read it, and what they already know]
+After reading, they should: [the one decision or action]
+
+Rules:
+- [8] slides at most, one idea per slide.
+- Each title is one full sentence that states the takeaway.
+- At most 3 short lines under each title.
+- Use only what is in my notes. If a number is missing, write "not found".
+
+First give me the outline only: slide number and title sentence.
+Wait for my OK. Then make the deck as [slide text / a .pptx file / one self-contained HTML page with the outline on top].
+
+Notes:
+[paste your notes here]</pre><button class="cta copy" id="copy">Copy the prompt</button></section>
+<section class="pg" id="s-4"><h2>Vague line, clear line: tap one</h2><div class="split"><div class="pick" data-group="cmp"><button>The reader</button><button>The goal</button><button>The titles</button><button>The numbers</button><button>The format</button></div><div><div class="card"><h3>The reader</h3><dl><dt>Vague</dt><dd>Make a professional presentation</dd><dt>Clear</dt><dd>For plant managers who know the line but not the budget</dd></dl></div><div class="card"><h3>The goal</h3><dl><dt>Vague</dt><dd>About our new machine</dd><dt>Clear</dt><dd>After reading, they approve a two-week trial on one line</dd></dl></div><div class="card"><h3>The titles</h3><dl><dt>Vague</dt><dd>Add good titles</dd><dt>Clear</dt><dd>Each title is a full sentence that states the takeaway</dd></dl></div><div class="card"><h3>The numbers</h3><dl><dt>Vague</dt><dd>Include some statistics</dd><dt>Clear</dt><dd>Use only my figures; write “not found” if one is missing</dd></dl></div><div class="card"><h3>The format</h3><dl><dt>Vague</dt><dd>Make slides</dd><dt>Clear</dt><dd>One self-contained HTML page, outline on top, one section at a time</dd></dl></div></div></div><p class="src">The examples are made up to show the wording. They are not from a real client deck.</p></section>
+<section class="pg" id="s-5"><h2>Questions people ask</h2><div class="split"><div class="pick" data-group="faq"><button>How long should a prompt for AI slides be?</button><button>Should I ask for the outline or the finished slides first?</button><button>How do I stop the AI from making up numbers?</button><button>Does the same prompt work in ChatGPT, Gemini and Claude?</button></div><div><div class="card"><h3>How long should a prompt for AI slides be?</h3><p>Long enough to answer five questions: who reads it, what they should do, what material to use, what rules each slide follows, and what format you want back. That is usually 8 to 12 lines plus your notes. Extra adjectives such as modern or stunning change very little.</p></div><div class="card"><h3>Should I ask for the outline or the finished slides first?</h3><p>The outline. It is quick to read and quick to fix. If a slide is in the wrong place, you move one line instead of redoing a finished deck. Once the outline is right, ask for the slides in the same chat.</p></div><div class="card"><h3>How do I stop the AI from making up numbers?</h3><p>Paste the numbers yourself and say: use only what is in my notes, and write “not found” when a number is missing. If you let it search the web, ask for a source link and a date next to every figure, then open the links and check.</p></div><div class="card"><h3>Does the same prompt work in ChatGPT, Gemini and Claude?</h3><p>Yes, because it is plain language and not tied to one tool. The results differ in layout and in which file types the app can hand back, so name the format and keep the first answer as a draft.</p></div></div></div></section>
+<section class="pg" id="s-6"><h2>Practice it on a real proposal</h2><div class="answer bridge"><p>In lesson 2.1 you pick an industry and a topic, and the page builds <mark>a research prompt that asks for a source next to every number</mark>. Lesson 2.2 turns the same outline into a PPT and a web page, so you can compare them.</p></div><div class="row"><a class="cta" href="/course.html">Start lesson 1</a><a href="https://youtube.com/shorts/1Jq9uIX3zCY">Watch the 15-second version</a></div><p class="src">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>.</p></section>
+</main>
+<footer><span class="f"><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · Updated 2026-12-15</span><span class="nav"><button id="prev">Back</button><button id="next">Next</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

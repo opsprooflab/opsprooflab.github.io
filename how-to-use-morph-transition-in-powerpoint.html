@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use the Morph transition in PowerPoint (and why it is missing)</title>
+<meta name="description" content="Duplicate a slide, move things on the copy, then pick Transitions, Morph. If there is no Morph button, check your version: PowerPoint 2016 can play Morph but not create it. 5 steps and a version table.">
+<link rel="canonical" href="https://opsprooflab.github.io/how-to-use-morph-transition-in-powerpoint.html">
+<meta property="og:title" content="How to use the Morph transition in PowerPoint (and why it is missing)">
+<meta property="og:description" content="5 steps, which PowerPoint versions have Morph, and what to do when it only fades.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://opsprooflab.github.io/how-to-use-morph-transition-in-powerpoint.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to use the Morph transition in PowerPoint (and why it is missing)", "inLanguage": "en", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "AI Replaces PPT"}, "mainEntityOfPage": "https://opsprooflab.github.io/how-to-use-morph-transition-in-powerpoint.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to use the Morph transition in PowerPoint", "description": "5 steps, which PowerPoint versions have Morph, and what to do when it only fades.", "inLanguage": "en", "step": [{"@type": "HowToStep", "name": "Check your version first", "text": "Open File, then Account, and read the product name. Microsoft 365, PowerPoint 2019 and 2021 can create Morph. If it says 2016, the button is missing by design, so no setting will bring it back."}, {"@type": "HowToStep", "name": "Duplicate the slide", "text": "In the thumbnail pane, right-click the slide and choose Duplicate Slide. Morph needs at least one object that exists on both slides, and a copy guarantees that."}, {"@type": "HowToStep", "name": "Change the second slide only", "text": "Move, resize, rotate or recolor things on the copy. Do not delete an object and draw a new one, because PowerPoint may then treat it as a different object and simply fade it."}, {"@type": "HowToStep", "name": "Apply Morph to the second slide", "text": "Select the second slide, open the Transitions tab and choose Morph. The transition belongs to the slide you arrive on, not the one you leave. Press Preview to watch it."}, {"@type": "HowToStep", "name": "Pair objects that refuse to match", "text": "To turn one shape into another, open Home, Select, Selection Pane. Give both objects the same name starting with two exclamation points, for example !!Circle, one on each slide."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Why is the Morph transition missing in my PowerPoint?", "acceptedAnswer": {"@type": "Answer", "text": "Because your version cannot create it. PowerPoint 2016 can play a Morph that someone else made, but it has no button to add one. PowerPoint 2019, PowerPoint 2021 and Microsoft 365 have it on the Transitions tab. Open File, then Account to see which one you have."}}, {"@type": "Question", "name": "Why does Morph only fade instead of moving?", "acceptedAnswer": {"@type": "Answer", "text": "The two slides have no object PowerPoint recognizes as the same one. Duplicate the slide instead of rebuilding it, or give both objects the same name starting with !! in the Selection Pane. Charts are a known exception: they cross-fade and do not morph."}}, {"@type": "Question", "name": "Can Morph turn one shape into a different shape?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Name both shapes the same, starting with two exclamation points, such as !!Shape1 on both slides. Each name should be used only once per slide. Shapes with more than one hole cannot be morphed this way."}}, {"@type": "Question", "name": "Will Morph work on someone else’s computer?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on their version. PowerPoint 2016 plays it when Office updates are installed, and PowerPoint 2013 shows a Fade. If you do not know what the reader has, send a video export or a web page instead."}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:calc(50%/var(--n,5));top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 100%/var(--n,5));transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font:.82em/1.55 ui-monospace,Consolas,monospace;color:#e9ecf3}
+.copy{align-self:flex-start;flex:none}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+</style>
+</head>
+<body style="--n:6">
+<header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/course.html">Free course</a></header>
+<nav class="route" id="route" aria-label="The six stops on this page"><i class="fill"></i><button data-i="0"><b>1</b><span>Answer</span></button><button data-i="1"><b>2</b><span>Steps</span></button><button data-i="2"><b>3</b><span>Prompt</span></button><button data-i="3"><b>4</b><span>Compare</span></button><button data-i="4"><b>5</b><span>Questions</span></button><button data-i="5"><b>6</b><span>Next</span></button></nav>
+<div class="top"><div class="eye">GUIDE · 5 STEPS</div><h1>How to use the Morph transition in PowerPoint (and why it is missing)</h1></div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>Short answer:</b> duplicate a slide, move or resize things on the copy, then choose <b>Transitions, Morph</b> for that second slide. PowerPoint animates the difference. <b>No Morph button?</b> It is almost always the version: PowerPoint 2016 can play Morph but cannot create it. PowerPoint 2019, 2021 and Microsoft 365 can.</p></div>
+ <div class="go"><button data-go="1">Follow the 5 steps<small>one at a time</small></button><button data-go="2">No Morph in your version?<small>get the same motion as a web page</small></button><button data-go="3">Which versions have it?<small>six versions compared</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>The 5 steps</h2><div class="nums" data-group="step"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div><div class="one"><div class="card"><h3>Check your version first</h3><p>Open File, then Account, and read the product name. Microsoft 365, PowerPoint 2019 and 2021 can create Morph. If it says 2016, the button is missing by design, so no setting will bring it back.</p></div><div class="card"><h3>Duplicate the slide</h3><p>In the thumbnail pane, right-click the slide and choose Duplicate Slide. Morph needs at least one object that exists on both slides, and a copy guarantees that.</p></div><div class="card"><h3>Change the second slide only</h3><p>Move, resize, rotate or recolor things on the copy. Do not delete an object and draw a new one, because PowerPoint may then treat it as a different object and simply fade it.</p></div><div class="card"><h3>Apply Morph to the second slide</h3><p>Select the second slide, open the Transitions tab and choose Morph. The transition belongs to the slide you arrive on, not the one you leave. Press Preview to watch it.</p></div><div class="card"><h3>Pair objects that refuse to match</h3><p>To turn one shape into another, open Home, Select, Selection Pane. Give both objects the same name starting with two exclamation points, for example !!Circle, one on each slide.</p></div></div></section>
+<section class="pg" id="s-3"><h2>No Morph? Ask AI for the same motion</h2><p>This prompt makes one HTML file. It opens in any browser, so nobody needs a particular PowerPoint version.</p><pre id="prompt">Make one self-contained HTML file with two views of the same content.
+
+View 1: [three circles in a row, labeled 1, 2 and 3]
+View 2: [circle 2 grows and moves left, its details appear on the right, circles 1 and 3 shrink to the bottom]
+
+Rules:
+- Tap or click a circle to go from view 1 to view 2. Tap again to go back.
+- The same circles move and resize smoothly in about half a second. Do not fade one view out and another in.
+- Large text, readable on a phone, no scrolling.
+- If the viewer has "reduce motion" turned on, switch without animation.
+- Use only the text I give you.
+
+Text:
+[paste your slide text here]</pre><button class="cta copy" id="copy">Copy the prompt</button></section>
+<section class="pg" id="s-4"><h2>Which versions have Morph? Tap one</h2><div class="split"><div class="pick" data-group="cmp"><button>Microsoft 365</button><button>2019 and 2021</button><button>PowerPoint 2016</button><button>PowerPoint 2013</button><button>PowerPoint for the web</button><button>Phone and tablet apps</button></div><div><div class="card"><h3>Microsoft 365</h3><dl><dt>Create</dt><dd>Yes, on Windows and Mac</dd><dt>Play</dt><dd>Yes</dd></dl></div><div class="card"><h3>2019 and 2021</h3><dl><dt>Create</dt><dd>Yes</dd><dt>Play</dt><dd>Yes</dd></dl></div><div class="card"><h3>PowerPoint 2016</h3><dl><dt>Create</dt><dd>No, the button is not there</dd><dt>Play</dt><dd>Yes, once Office updates are installed; otherwise it fades</dd></dl></div><div class="card"><h3>PowerPoint 2013</h3><dl><dt>Create</dt><dd>No</dd><dt>Play</dt><dd>No, it shows a Fade instead</dd></dl></div><div class="card"><h3>PowerPoint for the web</h3><dl><dt>Create</dt><dd>Yes. Microsoft 365 subscribers need the file in work or school OneDrive, or SharePoint</dd><dt>Play</dt><dd>Yes</dd></dl></div><div class="card"><h3>Phone and tablet apps</h3><dl><dt>Create</dt><dd>Needs a Microsoft 365 subscription</dd><dt>Play</dt><dd>Yes</dd></dl></div></div></div><p class="src">Source: Microsoft Support, <a href="https://support.microsoft.com/en-us/PowerPoint/training/use-the-morph-transition-in-powerpoint" target="_blank" rel="noopener">Use the Morph transition</a> and <a href="https://support.microsoft.com/en-us/PowerPoint/morph-transition-tips-and-tricks" target="_blank" rel="noopener">Tips and tricks</a>, checked 2026-12-16.</p></section>
+<section class="pg" id="s-5"><h2>Questions people ask</h2><div class="split"><div class="pick" data-group="faq"><button>Why is the Morph transition missing in my PowerPoint?</button><button>Why does Morph only fade instead of moving?</button><button>Can Morph turn one shape into a different shape?</button><button>Will Morph work on someone else’s computer?</button></div><div><div class="card"><h3>Why is the Morph transition missing in my PowerPoint?</h3><p>Because your version cannot create it. PowerPoint 2016 can play a Morph that someone else made, but it has no button to add one. PowerPoint 2019, PowerPoint 2021 and Microsoft 365 have it on the Transitions tab. Open File, then Account to see which one you have.</p></div><div class="card"><h3>Why does Morph only fade instead of moving?</h3><p>The two slides have no object PowerPoint recognizes as the same one. Duplicate the slide instead of rebuilding it, or give both objects the same name starting with !! in the Selection Pane. Charts are a known exception: they cross-fade and do not morph.</p></div><div class="card"><h3>Can Morph turn one shape into a different shape?</h3><p>Yes. Name both shapes the same, starting with two exclamation points, such as !!Shape1 on both slides. Each name should be used only once per slide. Shapes with more than one hole cannot be morphed this way.</p></div><div class="card"><h3>Will Morph work on someone else’s computer?</h3><p>It depends on their version. PowerPoint 2016 plays it when Office updates are installed, and PowerPoint 2013 shows a Fade. If you do not know what the reader has, send a video export or a web page instead.</p></div></div></div></section>
+<section class="pg" id="s-6"><h2>Go one step past Morph</h2><div class="answer bridge"><p>Morph moves things in an order you fixed in advance. On a web page the reader decides what opens next. Lesson 3.3, <mark>“Use numbers to add interactions PPT can’t do”</mark>, shows how to ask AI for that, one numbered part at a time.</p></div><div class="row"><a class="cta" href="/course.html">Start lesson 1</a><a href="https://youtube.com/shorts/w14m6XsoBWA">Watch the 15-second version</a></div><p class="src">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>.</p></section>
+</main>
+<footer><span class="f"><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · Updated 2026-12-16</span><span class="nav"><button id="prev">Back</button><button id="next">Next</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

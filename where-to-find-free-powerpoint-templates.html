@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where to find free PowerPoint templates (and what the licence asks of you)</title>
+<meta name="description" content="Free PowerPoint templates: start with File &gt; New in PowerPoint, then Microsoft Create, Slidesgo and SlidesCarnival. What each licence asks, download limits, and how to stop fonts from breaking the layout.">
+<link rel="canonical" href="https://opsprooflab.github.io/where-to-find-free-powerpoint-templates.html">
+<meta property="og:title" content="Where to find free PowerPoint templates">
+<meta property="og:description" content="5 steps, a licence comparison table, and a prompt to copy.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://opsprooflab.github.io/where-to-find-free-powerpoint-templates.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to find and use a free PowerPoint template", "description": "Where to get free PowerPoint templates, what each licence asks, and how to keep the layout from breaking.", "step": [{"@type": "HowToStep", "name": "Start inside PowerPoint", "text": "File > New shows Microsoft's own templates. They are built for PowerPoint, so slide masters and fonts behave, and nothing extra is owed."}, {"@type": "HowToStep", "name": "Need more choice? Use one of three known libraries", "text": "Microsoft Create (create.microsoft.com), Slidesgo and SlidesCarnival. Canva and the Google Slides template gallery also work if you do not need a .pptx file from the start."}, {"@type": "HowToStep", "name": "Read the licence line before you download", "text": "Look for the words attribution or credit. Slidesgo free users keep the credit slide. SlidesCarnival uses CC BY 4.0, which also means keeping a credit."}, {"@type": "HowToStep", "name": "Check the fonts on the last slide", "text": "Most templates list their fonts at the end. Install them before you edit, or PowerPoint will substitute and the layout will shift."}, {"@type": "HowToStep", "name": "Delete what you do not need", "text": "A template ships with far more layouts than one deck needs. Keep the 4 or 5 you use: title, one idea, comparison, chart, closing. Fewer layouts makes a deck look more consistent."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are free PowerPoint templates really free for commercial use?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes, with a condition. Slidesgo's FAQ allows personal and commercial use but asks free users to keep the credit slide. SlidesCarnival templates are under Creative Commons Attribution 4.0, so you keep a credit. Microsoft's own templates ask for nothing extra. Read the licence page of the site before a client deck (checked 2026-12-13)."}}, {"@type": "Question", "name": "Do I need to sign up to download a template?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the site. Slidesgo's pricing page lists 3 template downloads a month on the free plan (checked 2026-12-13). Microsoft Create and the Google Slides template gallery work with the Microsoft or Google account you already use."}}, {"@type": "Question", "name": "Why does the template look different on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Usually fonts. A template built in Google Slides uses Google Fonts. PowerPoint swaps in another font when the original is not installed, and the layout shifts. Install the fonts listed on the template's last slide, or pick a template built for PowerPoint."}}, {"@type": "Question", "name": "Does a template make a deck look professional?", "acceptedAnswer": {"@type": "Answer", "text": "It fixes colours and fonts. It does not fix too much text on a slide or a missing point. Write one sentence per slide first, then pour it into the template. If the deck will be read on a phone, a web page may serve the reader better than any template."}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:calc(50%/var(--n,5));top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 100%/var(--n,5));transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font:.82em/1.55 ui-monospace,Consolas,monospace;color:#e9ecf3}
+.copy{align-self:flex-start;flex:none}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+</style>
+</head>
+<body style="--n:6">
+<header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/course.html">Free course</a></header>
+<nav class="route" id="route" aria-label="The six stops on this page"><i class="fill"></i><button data-i="0"><b>1</b><span>Answer</span></button><button data-i="1"><b>2</b><span>Steps</span></button><button data-i="2"><b>3</b><span>Prompt</span></button><button data-i="3"><b>4</b><span>Compare</span></button><button data-i="4"><b>5</b><span>Questions</span></button><button data-i="5"><b>6</b><span>Next</span></button></nav>
+<div class="top"><div class="eye">GUIDE · 5 STEPS</div><h1>Where to find free PowerPoint templates</h1></div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>Short answer:</b> start with <b>File &gt; New</b> inside PowerPoint, because Microsoft's own templates need no credit and no font fixes. For more choice use <b>Microsoft Create</b>, <b>Slidesgo</b> or <b>SlidesCarnival</b>. The last two are free for personal and commercial work, but they ask you to keep a credit, and Slidesgo's free plan lists 3 downloads a month (sources below, checked 2026-12-13).</p></div>
+ <div class="go"><button data-go="1">Follow the 5 steps<small>one at a time</small></button><button data-go="2">Copy the prompt<small>ready to paste</small></button><button data-go="3">Compare 4 free sources<small>cost, limits, licence</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>The 5 steps</h2><div class="nums" data-group="step"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div><div class="one"><div class="card"><h3>Start inside PowerPoint</h3><p>File &gt; New shows Microsoft's own templates. They are built for PowerPoint, so slide masters and fonts behave, and nothing extra is owed.</p></div><div class="card"><h3>Need more choice? Use one of three known libraries</h3><p>Microsoft Create (create.microsoft.com), Slidesgo and SlidesCarnival. Canva and the Google Slides template gallery also work if you do not need a .pptx file from the start.</p></div><div class="card"><h3>Read the licence line before you download</h3><p>Look for the words attribution or credit. Slidesgo free users keep the credit slide. SlidesCarnival uses CC BY 4.0, which also means keeping a credit.</p></div><div class="card"><h3>Check the fonts on the last slide</h3><p>Most templates list their fonts at the end. Install them before you edit, or PowerPoint will substitute and the layout will shift.</p></div><div class="card"><h3>Delete what you do not need</h3><p>A template ships with far more layouts than one deck needs. Keep the 4 or 5 you use: title, one idea, comparison, chart, closing. Fewer layouts makes a deck look more consistent.</p></div></div></section>
+<section class="pg" id="s-3"><h2>A prompt you can copy</h2><p>A template gives you colours and fonts. It does not decide what each slide says. Ask an AI chatbot to do that part first.</p><pre id="prompt">I have a PowerPoint template with these layouts: title, one idea, comparison, chart, closing.
+
+Reader: [who will read or watch it]
+After the deck, they should: [the one decision or action]
+
+From the notes below, write the deck as a list of slides.
+For each slide give: the layout to use, a title written as one full sentence that states the takeaway, and at most 3 short supporting lines.
+Do not invent numbers, quotes or results. Use only what is in my notes.
+
+Notes:
+[paste your notes here]</pre><button class="cta copy" id="copy">Copy the prompt</button></section>
+<section class="pg" id="s-4"><h2>Four free sources: tap one</h2><div class="split"><div class="pick" data-group="cmp"><button>PowerPoint (File &gt; New) and Microsoft Create</button><button>Slidesgo</button><button>SlidesCarnival</button><button>Google Slides template gallery</button></div><div><div class="card"><h3>PowerPoint (File &gt; New) and Microsoft Create</h3><dl><dt>Cost and limits</dt><dd>Free with your Microsoft account</dd><dt>What the licence asks</dt><dd>Nothing extra</dd><dt>Best for</dt><dd>Work decks that colleagues will edit in PowerPoint</dd></dl></div><div class="card"><h3>Slidesgo</h3><dl><dt>Cost and limits</dt><dd>Free plan: 3 template downloads a month</dd><dt>What the licence asks</dt><dd>Free users keep the credit slide; personal and commercial use allowed</dd><dt>Best for</dt><dd>Themed and school decks; also opens in Google Slides</dd></dl></div><div class="card"><h3>SlidesCarnival</h3><dl><dt>Cost and limits</dt><dd>Free</dd><dt>What the licence asks</dt><dd>CC BY 4.0: keep a credit</dd><dt>Best for</dt><dd>Clean, simple designs</dd></dl></div><div class="card"><h3>Google Slides template gallery</h3><dl><dt>Cost and limits</dt><dd>Free with a Google account</dd><dt>What the licence asks</dt><dd>Nothing extra</dd><dt>Best for</dt><dd>Decks you will share as a link</dd></dl></div></div></div><p class="src">Sources, checked 2026-12-13: <a href="https://slidesgo.com/faqs">Slidesgo FAQ</a> and <a href="https://slidesgo.com/pricing">pricing page</a>; <a href="https://www.lilachbullock.com/where-to-get-free-presentation-templates/">Lilach Bullock's 2026 comparison</a> (updated 2026-12-03) for SlidesCarnival and Google Slides. Terms change, so read the site's own licence page before a client deck.</p></section>
+<section class="pg" id="s-5"><h2>Questions people ask</h2><div class="split"><div class="pick" data-group="faq"><button>Are free PowerPoint templates really free for commercial use?</button><button>Do I need to sign up to download a template?</button><button>Why does the template look different on my computer?</button><button>Does a template make a deck look professional?</button></div><div><div class="card"><h3>Are free PowerPoint templates really free for commercial use?</h3><p>Often yes, with a condition. Slidesgo's FAQ allows personal and commercial use but asks free users to keep the credit slide. SlidesCarnival templates are under Creative Commons Attribution 4.0, so you keep a credit. Microsoft's own templates ask for nothing extra. Read the licence page of the site before a client deck (checked 2026-12-13).</p></div><div class="card"><h3>Do I need to sign up to download a template?</h3><p>It depends on the site. Slidesgo's pricing page lists 3 template downloads a month on the free plan (checked 2026-12-13). Microsoft Create and the Google Slides template gallery work with the Microsoft or Google account you already use.</p></div><div class="card"><h3>Why does the template look different on my computer?</h3><p>Usually fonts. A template built in Google Slides uses Google Fonts. PowerPoint swaps in another font when the original is not installed, and the layout shifts. Install the fonts listed on the template's last slide, or pick a template built for PowerPoint.</p></div><div class="card"><h3>Does a template make a deck look professional?</h3><p>It fixes colours and fonts. It does not fix too much text on a slide or a missing point. Write one sentence per slide first, then pour it into the template. If the deck will be read on a phone, a web page may serve the reader better than any template.</p></div></div></div></section>
+<section class="pg" id="s-6"><h2>When a template is not the answer</h2><div class="answer bridge"><p>If people will read the deck on their own, on a phone, a template still gives them a landscape slide to pinch and zoom. In that case the same notes can become <mark>a web page with one link</mark>. That is what this course teaches: <a href="turn-powerpoint-into-web-page-with-ai.html">how to turn a PowerPoint into a web page with AI</a>.</p></div><div class="row"><a class="cta" href="/course.html">Start lesson 1</a><a href="https://www.youtube.com/@AIReplacesPPT">Watch the short videos on YouTube</a></div><p class="src">All 23 lessons are free on the course map. This page is itself made the way the course teaches.</p><p class="src">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>.</p></section>
+</main>
+<footer><span class="f"><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · Updated 2026-12-13</span><span class="nav"><button id="prev">Back</button><button id="next">Next</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

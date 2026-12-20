@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免費 AI 可以做簡報嗎？要付錢嗎？ChatGPT、Gemini、Claude 一次看（2026）</title>
+<meta name="description" content="免費 AI 可以做簡報嗎？可以。ChatGPT、Gemini、Claude 免費版都做得出簡報，看簡報要放在 Google 簡報、PPT 檔還是網址來選。哪些免費、哪些要付錢，附可以直接複製的提示詞。">
+<link rel="canonical" href="https://opsprooflab.github.io/free-ai-ppt.html">
+<meta property="og:title" content="免費 AI 可以做簡報嗎？要付錢嗎？">
+<meta property="og:description" content="看簡報最後放哪裡來選 AI：哪些免費、哪些要付錢，附提示詞。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://opsprooflab.github.io/free-ai-ppt.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "免費 AI 可以做簡報嗎？要付錢嗎？", "inLanguage": "zh-Hant-TW", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "每天 1% 的 AI 複利"}, "mainEntityOfPage": "https://opsprooflab.github.io/free-ai-ppt.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hant-TW", "mainEntity": [{"@type": "Question", "name": "免費 AI 可以做簡報嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。2026 年 ChatGPT、Gemini、Claude 的免費版都做得出一份簡報：Gemini 的 Canvas 可以匯出成 Google 簡報，Claude 免費版能直接產生 PPT 檔，ChatGPT 的 PowerPoint 增益集免費版也能用（有次數限制），三家也都能把簡報寫成一個網頁檔（2026-12-18 查閱）。"}}, {"@type": "Question", "name": "用 AI 做簡報要付錢嗎？", "acceptedAnswer": {"@type": "Answer", "text": "做出一份不用。會要付錢的通常是兩件事：一是 Google 簡報裡面內建的 Gemini，要有符合資格的 Google Workspace 或 Google AI 方案；二是用量大，免費版有次數限制，做很多份才需要升級（2026-12-18 查閱）。"}}, {"@type": "Question", "name": "ChatGPT、Gemini、Claude 哪個做簡報比較好？", "acceptedAnswer": {"@type": "Answer", "text": "看簡報最後要放在哪裡。要 Google 簡報就用 Gemini 的 Canvas；要可以改的 PPT 檔就用 Claude，或在 PowerPoint 裡用 ChatGPT；要傳一個手機點開就能看的網址，三家都可以寫成一個網頁再免費發布。比起誰寫得漂亮，下個月誰能接手更新更重要。"}}, {"@type": "Question", "name": "Google 簡報裡的 Gemini 免費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不免費。Google 說明頁寫明，在 Google 簡報裡用 Gemini 產生整份簡報，需要符合資格的 Google Workspace 或 Google AI 方案（2026-12-18 查閱）。免費的做法是到 Gemini 網頁版選 Canvas，請它做簡報，再匯出到 Google 簡報。"}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 'Noto Sans TC',Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:8.333%;right:8.333%;top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:8.333%;top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 16.667%);transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+.line{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;background:#06C755;color:#fff;font-weight:900;text-decoration:none}.line b{background:#fff;color:#06C755;border-radius:4px;padding:0 4px;font:800 11px Inter,sans-serif}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.svc div{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;line-height:1.45}.svc b{display:block}
+@media (max-width:640px){.svc{grid-template-columns:1fr;gap:6px}.svc div{padding:6px 10px;font-size:.92em}}
+.msg{white-space:pre-wrap;border:1px dashed var(--lime);border-radius:14px;padding:12px 16px;background:rgba(0,0,0,.35);font:inherit;flex:0 1 auto;min-height:0;overflow:auto}
+@media (max-width:640px){.msg{font-size:14px;line-height:1.5;padding:10px 12px}}
+</style>
+</head>
+<body style="--n:6">
+<header><a href="zh.html" style="text-decoration:none;color:inherit"><b>每天 1% 的 <span>AI 複利</span></b></a><a class="cta" href="zh-map.html">免費課程</a></header>
+<nav class="route" id="route" aria-label="這一頁的六站">
+ <i class="fill"></i>
+ <button data-i="0"><b>1</b><span>答案</span></button>
+ <button data-i="1"><b>2</b><span>怎麼選</span></button>
+ <button data-i="2"><b>3</b><span>提示詞</span></button>
+ <button data-i="3"><b>4</b><span>免費／付費</span></button>
+ <button data-i="4"><b>5</b><span>常問</span></button>
+ <button data-i="5"><b>6</b><span>下一步</span></button>
+</nav>
+<div class="top">
+ <div class="eye">常見問答 · 免費 AI 做簡報</div>
+ <h1>免費 AI 可以做簡報嗎？要付錢嗎？</h1>
+</div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>直接回答：</b>可以，<b>不用付錢</b>。2026 年 ChatGPT、Gemini、Claude 的免費版都做得出一份簡報。<mark>看簡報最後要放在哪裡來選</mark>：要 Google 簡報用 <b>Gemini</b> 的 Canvas；要可以改的 PPT 檔用 <b>Claude</b>，或在 PowerPoint 裡用 ChatGPT；要傳網址給人手機點開，三家都能寫成一個網頁。會要付錢的，通常是 Google 簡報「裡面」的 Gemini 和大量使用（2026-12-18 查閱）。</p></div>
+ <div class="go">
+  <button data-go="1">簡報要放在哪裡？<small>點一個，告訴你用哪家</small></button>
+  <button data-go="2">提示詞直接複製<small>三家都能用</small></button>
+  <button data-go="3">哪些免費、哪些要錢<small>還有下個月的隱藏成本</small></button>
+ </div>
+</section>
+<section class="pg" id="s-2">
+ <h2>簡報最後要放在哪裡？點一個</h2>
+ <div class="split">
+  <div class="pick" data-group="dest"><button>Google 簡報</button><button>PPT 檔</button><button>在 PowerPoint 裡</button><button>手機點開的網址</button></div>
+  <div>
+   <div class="card"><h3>Google 簡報 → Gemini 的 Canvas</h3><dl><dt>怎麼做</dt><dd>打開 gemini.google.com，選 <b>Canvas</b>，輸入「幫我做一份簡報」，再按「分享與匯出」→ 匯出到簡報</dd><dt>免費嗎</dt><dd><mark>免費</mark>，Gemini 網頁版就有</dd><dt>注意</dt><dd>Google 簡報右上角的「詢問 Gemini」是另一個功能，要付費方案</dd></dl></div>
+   <div class="card"><h3>PPT 檔 → Claude</h3><dl><dt>怎麼做</dt><dd>claude.ai 的設定 → 功能，打開建立檔案，再請它做成 PowerPoint 檔</dd><dt>免費嗎</dt><dd><mark>免費</mark>，免費版就能產生 PPT 檔</dd><dt>注意</dt><dd>免費版有用量限制，一個對話做一份就好</dd></dl></div>
+   <div class="card"><h3>在 PowerPoint 裡 → ChatGPT</h3><dl><dt>怎麼做</dt><dd>PowerPoint 的「常用」→「增益集」，搜尋 ChatGPT，登入</dd><dt>免費嗎</dt><dd><mark>免費但有次數限制</mark></dd><dt>注意</dt><dd>比較複雜的圖表與格式可能還做不到</dd></dl></div>
+   <div class="card"><h3>手機點開的網址 → 三家都可以</h3><dl><dt>怎麼做</dt><dd>請它寫成<b>一個網頁檔（HTML）</b>，再免費放上 GitHub 變成網址</dd><dt>免費嗎</dt><dd><mark>免費</mark>，寫和放上網都不用錢</dd><dt>注意</dt><dd>AI 給你的是檔案，不是網址；放上網是另一步（第 5.3 課）</dd></dl></div>
+  </div>
+ </div>
+</section>
+<section class="pg" id="s-3">
+ <h2>三家都能用的提示詞</h2>
+ <p>只要把「交件格式」改成你的簡報要放的地方，其他照抄。</p>
+ <pre class="msg" id="prompt">請用我下面的筆記做一份簡報。
+對象：（　）。看完後要他們（　）。
+交件格式：（可以匯出到 Google 簡報的 Canvas 簡報／可以編輯的 PPT 檔／一個手機也能看的單一網頁檔）
+規則：每頁只講一件事；每頁標題寫成一句完整的話；標題下面最多 3 行短句；數字只能用我筆記裡的。
+先給我大綱，等我說好再做投影片。
+我的筆記：（貼在這裡）</pre>
+ <div class="row"><button class="cta copy" id="copy">複製提示詞</button></div>
+</section>
+<section class="pg" id="s-4">
+ <h2>哪些免費、哪些要錢？點一個</h2>
+ <div class="split">
+  <div class="pick" data-group="cmp"><button>ChatGPT</button><button>Gemini</button><button>Claude</button><button>沒人算的成本</button></div>
+  <div>
+   <div class="card"><h3>ChatGPT</h3><dl><dt>免費</dt><dd>PowerPoint 增益集（有次數限制）、在對話裡寫網頁</dd><dt>付費多了</dt><dd>用量更多</dd></dl></div>
+   <div class="card"><h3>Gemini</h3><dl><dt>免費</dt><dd>Canvas 做簡報、匯出到 Google 簡報、寫網頁</dd><dt>付費多了</dt><dd><mark>Google 簡報裡面的 Gemini</mark>（要符合資格的 Workspace 或 Google AI 方案）</dd></dl></div>
+   <div class="card"><h3>Claude</h3><dl><dt>免費</dt><dd>PPT、Word、Excel、PDF 檔，也能寫網頁</dd><dt>付費多了</dt><dd>用量更多</dd></dl></div>
+   <div class="card"><h3>沒人算的成本：下個月</h3><dl><dt>PPT 檔</dt><dd>有人要再打開、手動改一次</dd><dt>Google 簡報</dt><dd>大家在同一份上一起改</dd><dt>網頁網址</dt><dd>改完文字重新發布，<mark>同一個網址自動更新</mark></dd></dl></div>
+  </div>
+ </div>
+ <p class="src">來源（2026-12-18 查閱）：<a href="https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint">OpenAI：ChatGPT for PowerPoint</a>；<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Claude 說明中心：建立與編輯檔案</a>；<a href="https://workspaceupdates.googleblog.com/2025/10/generate-presentations-in-gemini-app.html">Google Workspace Updates：在 Gemini 做簡報</a>；<a href="https://support.google.com/docs/answer/17111393?hl=zh-Hant">Google：在 Google 簡報使用 Gemini</a>。方案常常變，以各家頁面為準。</p>
+</section>
+<section class="pg" id="s-5">
+ <h2>大家常接著問</h2>
+ <div class="split"><div class="pick" data-group="faq"><button>免費 AI 可以做簡報嗎？</button><button>用 AI 做簡報要付錢嗎？</button><button>ChatGPT、Gemini、Claude 哪個做簡報比較好？</button><button>Google 簡報裡的 Gemini 免費嗎？</button></div><div><div class="card"><h3>免費 AI 可以做簡報嗎？</h3><p>可以。2026 年 ChatGPT、Gemini、Claude 的免費版都做得出一份簡報：Gemini 的 Canvas 可以匯出成 Google 簡報，Claude 免費版能直接產生 PPT 檔，ChatGPT 的 PowerPoint 增益集免費版也能用（有次數限制），三家也都能把簡報寫成一個網頁檔（2026-12-18 查閱）。</p></div><div class="card"><h3>用 AI 做簡報要付錢嗎？</h3><p>做出一份不用。會要付錢的通常是兩件事：一是 Google 簡報裡面內建的 Gemini，要有符合資格的 Google Workspace 或 Google AI 方案；二是用量大，免費版有次數限制，做很多份才需要升級（2026-12-18 查閱）。</p></div><div class="card"><h3>ChatGPT、Gemini、Claude 哪個做簡報比較好？</h3><p>看簡報最後要放在哪裡。要 Google 簡報就用 Gemini 的 Canvas；要可以改的 PPT 檔就用 Claude，或在 PowerPoint 裡用 ChatGPT；要傳一個手機點開就能看的網址，三家都可以寫成一個網頁再免費發布。比起誰寫得漂亮，下個月誰能接手更新更重要。</p></div><div class="card"><h3>Google 簡報裡的 Gemini 免費嗎？</h3><p>不免費。Google 說明頁寫明，在 Google 簡報裡用 Gemini 產生整份簡報，需要符合資格的 Google Workspace 或 Google AI 方案（2026-12-18 查閱）。免費的做法是到 Gemini 網頁版選 Canvas，請它做簡報，再匯出到 Google 簡報。</p></div></div></div>
+</section>
+<section class="pg" id="s-6">
+ <h2>十分鐘，三家都試一次</h2>
+ <div class="answer bridge" style="flex:none;font-size:1.05em"><p>同一份筆記、同一段提示詞，三家各做一次，留下「下個月最好改」的那一份。<a href="zh-map.html">第 1.1 課「為什麼 AI 可以免費用」</a>講免費版怎麼來、限制在哪裡，第 1.3 課帶你把三家都試過。</p></div>
+ <div class="row"><a class="cta" href="zh-map.html">打開免費課程</a><a class="line" href="https://line.me/R/ti/p/@693mrvku" target="_blank" rel="noopener"><b>LINE</b>有問題問我們</a></div>
+ <p class="src">想照書做：<a href="https://portaly.cc/aicompound1/product/GRd6yRDSlyIHxmXK9Ncg" target="_blank" rel="noopener">電子書 NT$60（含兩個網頁模板＋一條龍技能）</a>，國外讀者可用 <a href="https://payhip.com/b/1zuRf" target="_blank" rel="noopener">Payhip US$2</a>。有問題可<a href="https://line.me/R/ti/p/@693mrvku" target="_blank" rel="noopener">傳 LINE 問我們</a>。</p>
+</section>
+</main>
+<footer><span class="f">每天 1% 的 AI 複利 · 更新 2026-12-18</span><span class="nav"><button id="prev">上一站</button><button id="next">下一站</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-5])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='已複製'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-zh',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

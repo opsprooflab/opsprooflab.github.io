@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPT vs Gemini vs Claude for slides: which one is free? (2026)</title>
+<meta name="description" content="ChatGPT vs Gemini vs Claude for slides: all three make decks on free plans. Pick by where the deck ends up: Google Slides, a .pptx file, or a link. What is free, what is paid, and a prompt to copy.">
+<link rel="canonical" href="https://opsprooflab.github.io/chatgpt-vs-gemini-vs-claude-for-slides.html">
+<meta property="og:title" content="ChatGPT vs Gemini vs Claude for slides: which one is free?">
+<meta property="og:description" content="Pick by where the deck ends up. What is free, what is paid, and a prompt to copy.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://opsprooflab.github.io/chatgpt-vs-gemini-vs-claude-for-slides.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to make slides with free ChatGPT, Gemini or Claude", "description": "Choose the free AI by where the deck must end up: Gemini Canvas for Google Slides, Claude or ChatGPT in PowerPoint for .pptx, any of the three for an HTML link.", "datePublished": "2026-12-18", "step": [{"@type": "HowToStep", "name": "Decide where the deck ends up", "text": "Google Slides, a .pptx file for colleagues, or a link people open on a phone. That one choice picks the AI."}, {"@type": "HowToStep", "name": "Paste your notes and the prompt", "text": "Use the prompt on this page. Ask for the outline first, so you fix the story before any slide is made."}, {"@type": "HowToStep", "name": "Make it, then check every number", "text": "Free plans have usage limits, so make one deck per chat. Check each number against your notes before you send it."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I make slides with free AI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In 2026 ChatGPT, Gemini and Claude can all make a slide deck on their free plans. Gemini's Canvas exports to Google Slides, Claude's free plan creates .pptx files, ChatGPT's PowerPoint add-in includes limited free use, and all three can write a deck as one HTML page (checked 2026-12-18)."}}, {"@type": "Question", "name": "Which is best for slides: ChatGPT, Gemini or Claude?", "acceptedAnswer": {"@type": "Answer", "text": "Pick by where the deck has to end up. Google Slides: Gemini Canvas. An editable .pptx file: Claude, or ChatGPT inside PowerPoint. A link people open on a phone: any of the three, as one HTML page you publish for free. The text quality matters less than whether a colleague can update it next month."}}, {"@type": "Question", "name": "Is Gemini in Google Slides free?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google's help page says generating a presentation with Gemini inside Google Slides needs an eligible Google Workspace or Google AI plan (checked 2026-12-18). The free route is Canvas in the Gemini app: ask it to create a presentation, then export to Google Slides."}}, {"@type": "Question", "name": "Can ChatGPT make a PowerPoint for free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. OpenAI's help page lists ChatGPT for PowerPoint for Free and Go users with limited usage; paid plans get more (checked 2026-12-18). Add it in PowerPoint from Home, then Add-ins, and search for ChatGPT."}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:calc(50%/var(--n,5));top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 100%/var(--n,5));transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font:.82em/1.55 ui-monospace,Consolas,monospace;color:#e9ecf3}
+.copy{align-self:flex-start;flex:none}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+</style>
+</head>
+<body style="--n:6">
+<header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/course.html">Free course</a></header>
+<nav class="route" id="route" aria-label="The six stops on this page"><i class="fill"></i><button data-i="0"><b>1</b><span>Answer</span></button><button data-i="1"><b>2</b><span>Pick</span></button><button data-i="2"><b>3</b><span>Prompt</span></button><button data-i="3"><b>4</b><span>Free?</span></button><button data-i="4"><b>5</b><span>FAQ</span></button><button data-i="5"><b>6</b><span>Next</span></button></nav>
+<div class="top"><div class="eye">COMPARE · FREE AI FOR SLIDES</div><h1>ChatGPT vs Gemini vs Claude for slides: which one is free?</h1></div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>Short answer:</b> all three make a deck on the <b>free plan</b> in 2026. Pick by <mark>where the deck has to end up</mark>: Google Slides → <b>Gemini</b> Canvas; an editable .pptx → <b>Claude</b>, or ChatGPT inside PowerPoint; a link people open on a phone → any of the three, as one HTML page. What usually costs money is Gemini <i>inside</i> Google Slides and heavy use (checked 2026-12-18).</p></div>
+ <div class="go"><button data-go="1">Where does your deck end up?<small>tap one, get the AI</small></button><button data-go="2">Copy one prompt<small>works in all three</small></button><button data-go="3">Free vs paid<small>and the cost nobody counts</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>Where does the deck have to end up? Tap one</h2><div class="split"><div class="pick" data-group="dest"><button>Google Slides</button><button>A .pptx file</button><button>Inside PowerPoint</button><button>A link on any phone</button></div><div>
+<div class="card"><h3>Google Slides → Gemini Canvas</h3><dl><dt>How</dt><dd>gemini.google.com, pick <b>Canvas</b>, ask “create a presentation”, then Share &amp; export → Export to Slides</dd><dt>Free?</dt><dd><mark>Yes</mark>, in the Gemini app</dd><dt>Watch</dt><dd>The “Ask Gemini” button inside Google Slides is a different feature and needs a paid plan</dd></dl></div>
+<div class="card"><h3>A .pptx file → Claude</h3><dl><dt>How</dt><dd>claude.ai, Settings → Capabilities, turn on file creation, then ask for a PowerPoint file</dd><dt>Free?</dt><dd><mark>Yes</mark>, file creation is on the free plan</dd><dt>Watch</dt><dd>Free usage limits; make one deck per chat</dd></dl></div>
+<div class="card"><h3>Inside PowerPoint → ChatGPT</h3><dl><dt>How</dt><dd>PowerPoint, Home → Add-ins, search “ChatGPT”, sign in</dd><dt>Free?</dt><dd><mark>Yes, limited</mark> use on Free and Go</dd><dt>Watch</dt><dd>Advanced charts and formatting may be limited</dd></dl></div>
+<div class="card"><h3>A link → any of the three</h3><dl><dt>How</dt><dd>Ask for <b>one self-contained HTML file</b>, then publish it free on GitHub Pages</dd><dt>Free?</dt><dd><mark>Yes</mark>, writing and hosting</dd><dt>Watch</dt><dd>The AI gives you a file, not a link. Publishing is one more step (lesson 5.3)</dd></dl></div>
+</div></div></section>
+<section class="pg" id="s-3"><h2>One prompt for all three</h2><p>Change the Output line to the place your deck ends up. The rest stays the same.</p><pre id="prompt">Make a presentation from my notes below.
+Audience: [who]. After it, they should [one action].
+Output: [a deck in Canvas I can export to Google Slides / an editable .pptx file / one self-contained HTML file that works on a phone].
+Rules: one idea per slide; each slide title is a full sentence; at most 3 short lines under it; use only numbers from my notes.
+First show me the outline and wait for my OK. Then make the slides.
+My notes: [paste here]</pre><button class="cta copy" id="copy">Copy the prompt</button></section>
+<section class="pg" id="s-4"><h2>Free vs paid. Tap one</h2><div class="split"><div class="pick" data-group="cmp"><button>ChatGPT</button><button>Gemini</button><button>Claude</button><button>The cost nobody counts</button></div><div>
+<div class="card"><h3>ChatGPT</h3><dl><dt>Free</dt><dd>Deck in PowerPoint via the add-in (limited), HTML in chat</dd><dt>Paid adds</dt><dd>More usage</dd></dl></div>
+<div class="card"><h3>Gemini</h3><dl><dt>Free</dt><dd>Canvas deck, export to Google Slides, HTML in chat</dd><dt>Paid adds</dt><dd><mark>Gemini inside Google Slides</mark> (eligible Workspace or Google AI plan)</dd></dl></div>
+<div class="card"><h3>Claude</h3><dl><dt>Free</dt><dd>.pptx, Word, Excel and PDF files, HTML in chat</dd><dt>Paid adds</dt><dd>More usage</dd></dl></div>
+<div class="card"><h3>The cost nobody counts: next month</h3><dl><dt>.pptx</dt><dd>Someone opens it and edits by hand again</dd><dt>Google Slides</dt><dd>The team edits one copy together</dd><dt>HTML link</dt><dd>Change the text, publish again, <mark>the same link updates</mark></dd></dl></div>
+</div></div><p class="src">Sources, checked 2026-12-18: <a href="https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint">OpenAI, ChatGPT for PowerPoint</a>; <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Claude Help Center, create and edit files</a>; <a href="https://workspaceupdates.googleblog.com/2025/10/generate-presentations-in-gemini-app.html">Google Workspace Updates, presentations in the Gemini app</a>; <a href="https://support.google.com/docs/answer/17111393?hl=en">Google, Gemini in Google Slides</a>. Plans change often; check each page.</p></section>
+<section class="pg" id="s-5"><h2>Questions people ask</h2><div class="split"><div class="pick" data-group="faq"><button>Can I make slides with free AI?</button><button>Which is best for slides: ChatGPT, Gemini or Claude?</button><button>Is Gemini in Google Slides free?</button><button>Can ChatGPT make a PowerPoint for free?</button></div><div><div class="card"><h3>Can I make slides with free AI?</h3><p>Yes. In 2026 ChatGPT, Gemini and Claude can all make a slide deck on their free plans. Gemini's Canvas exports to Google Slides, Claude's free plan creates .pptx files, ChatGPT's PowerPoint add-in includes limited free use, and all three can write a deck as one HTML page (checked 2026-12-18).</p></div><div class="card"><h3>Which is best for slides: ChatGPT, Gemini or Claude?</h3><p>Pick by where the deck has to end up. Google Slides: Gemini Canvas. An editable .pptx file: Claude, or ChatGPT inside PowerPoint. A link people open on a phone: any of the three, as one HTML page you publish for free. The text quality matters less than whether a colleague can update it next month.</p></div><div class="card"><h3>Is Gemini in Google Slides free?</h3><p>No. Google's help page says generating a presentation with Gemini inside Google Slides needs an eligible Google Workspace or Google AI plan (checked 2026-12-18). The free route is Canvas in the Gemini app: ask it to create a presentation, then export to Google Slides.</p></div><div class="card"><h3>Can ChatGPT make a PowerPoint for free?</h3><p>Yes, with limits. OpenAI's help page lists ChatGPT for PowerPoint for Free and Go users with limited usage; paid plans get more (checked 2026-12-18). Add it in PowerPoint from Home, then Add-ins, and search for ChatGPT.</p></div></div></div></section>
+<section class="pg" id="s-6"><h2>Try all three in ten minutes</h2><div class="answer bridge" style="flex:none"><p><b>Same notes, three AIs.</b> Paste the prompt into each one and keep the deck that is easiest to update next month. Free lesson 1.3, <a href="/course.html">the three I’ve used</a>, walks you through it, and lesson 5.3 turns the HTML into a link.</p></div><div class="row"><a class="cta" href="/course.html">Start lesson 1</a><a href="https://youtube.com/shorts/16btXnB5cbY">Watch the 14-second version</a></div><p class="src">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>.</p></section>
+</main>
+<footer><span class="f"><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · Updated 2026-12-18</span><span class="nav"><button id="prev">Back</button><button id="next">Next</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPT 模板免費下載哪裡找？4 個來源、授權與下載限制一次看</title>
+<meta name="description" content="PPT 模板免費下載：先用 PowerPoint 內建範本，再到 Canva、SlidesCarnival、Slidesgo 找。整理各網站的費用、下載限制、授權要求，以及字型跑掉的解法。">
+<link rel="canonical" href="https://opsprooflab.github.io/ppt-template-free-download.html">
+<meta property="og:title" content="PPT 模板免費下載哪裡找？">
+<meta property="og:description" content="4 個免費來源、授權與下載限制對照、5 個步驟。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://opsprooflab.github.io/ppt-template-free-download.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PPT 模板免費下載哪裡找？", "inLanguage": "zh-Hant-TW", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "每天 1% 的 AI 複利"}, "mainEntityOfPage": "https://opsprooflab.github.io/ppt-template-free-download.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hant-TW", "mainEntity": [{"@type": "Question", "name": "PPT 模板免費下載哪裡找？", "acceptedAnswer": {"@type": "Answer", "text": "先看 PowerPoint 內建的範本（檔案 > 新增），不用註冊、字型也不會跑掉。想要更多選擇，可以到 Canva、SlidesCarnival、Slidesgo 這三個網站找。下載前先看兩件事：授權有沒有要求保留出處，以及免費帳號一個月能下載幾個。"}}, {"@type": "Question", "name": "免費 PPT 模板可以商用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "大多可以，但常有條件。Slidesgo 的常見問答寫明個人和商業用途都可以，免費使用者要保留標示出處的那一頁（2026-12-13 查閱）。用在客戶提案前，先看該網站的授權說明。"}}, {"@type": "Question", "name": "下載的模板打開後字型跑掉怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "通常是電腦沒有安裝模板用的字型，PowerPoint 換成別的字，版面就歪掉。模板最後一頁多半會列出字型名稱，先安裝再編輯；或直接選 PowerPoint 內建的範本。"}}, {"@type": "Question", "name": "套了模板，簡報還是不好看，為什麼？", "acceptedAnswer": {"@type": "Answer", "text": "模板只處理顏色和字型，不會幫你決定每一頁要講什麼。先把每一頁寫成一句話，再放進模板；一頁只講一件事，字自然就少了。"}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 'Noto Sans TC',Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:10%;top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 20%);transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+</style>
+</head>
+<body>
+<header><a href="zh.html" style="text-decoration:none;color:inherit"><b>每天 1% 的 <span>AI 複利</span></b></a><a class="cta" href="zh.html">免費課程</a></header>
+
+<nav class="route" id="route" aria-label="這一頁的五站">
+ <i class="fill"></i>
+ <button data-i="0"><b>1</b><span>答案</span></button>
+ <button data-i="1"><b>2</b><span>4 個來源</span></button>
+ <button data-i="2"><b>3</b><span>5 步驟</span></button>
+ <button data-i="3"><b>4</b><span>常問</span></button>
+ <button data-i="4"><b>5</b><span>下一步</span></button>
+</nav>
+
+<div class="top">
+ <div class="eye">常見問答 · 傳統 PPT 痛點</div>
+ <h1>PPT 模板免費下載哪裡找？</h1>
+</div>
+
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>直接回答：</b>先看 PowerPoint 內建的範本（檔案 &gt; 新增），不用註冊、字型也不會跑掉。想要更多選擇，可以到 Canva、SlidesCarnival、Slidesgo 這三個網站找。下載前先看兩件事：授權有沒有要求保留出處，以及免費帳號一個月能下載幾個。</p></div>
+ <div class="go">
+  <button data-go="1">比一比 4 個來源<small>費用、限制、適合誰</small></button>
+  <button data-go="2">照 5 步做<small>下載前後各要看什麼</small></button>
+  <button data-go="3">可以商用嗎？<small>還有字型跑掉怎麼辦</small></button>
+ </div>
+</section>
+
+<section class="pg" id="s-2">
+ <h2>4 個免費來源，點一個看細節</h2>
+ <div class="split">
+  <div class="pick" data-group="src">
+   <button>PowerPoint 內建範本</button><button>Canva</button><button>SlidesCarnival</button><button>Slidesgo</button>
+  </div>
+  <div>
+   <div class="card"><h3>PowerPoint 內建範本</h3><dl><dt>費用與限制</dt><dd>有 PowerPoint 就能用，<mark>不用另外標示出處</mark></dd><dt>語言</dt><dd>中文</dd><dt>適合誰</dt><dd>公司內部簡報、同事還要接著改的檔案</dd></dl></div>
+   <div class="card"><h3>Canva</h3><dl><dt>費用與限制</dt><dd>免費，<mark>進階版型要付費</mark></dd><dt>語言</dt><dd>中文</dd><dt>適合誰</dt><dd>想在網頁上直接改、再下載成 PPT 的人</dd></dl></div>
+   <div class="card"><h3>SlidesCarnival</h3><dl><dt>費用與限制</dt><dd>免費，<mark>免註冊、沒有下載限制</mark></dd><dt>語言</dt><dd>英文</dd><dt>適合誰</dt><dd>想要乾淨簡單的版型，可以依顏色找</dd></dl></div>
+   <div class="card"><h3>Slidesgo</h3><dl><dt>費用與限制</dt><dd>免費帳號<mark>每月可下載 3 個</mark>；免費使用者要保留出處頁</dd><dt>語言</dt><dd>英文</dd><dt>適合誰</dt><dd>主題多，學校報告、活動簡報</dd></dl></div>
+  </div>
+ </div>
+ <p class="src">資料來源：<a href="https://blog.104.com.tw/working-skills-free-slides-design-template/">104 職場力〈12 大簡報範本網站〉</a>（2026/7/9 更新）；<a href="https://slidesgo.com/faqs">Slidesgo 常見問答</a>與<a href="https://slidesgo.com/pricing">方案頁</a>（2026-12-13 查閱）。條款會調整，正式使用前請再看一次該網站的說明。</p>
+</section>
+
+<section class="pg" id="s-3">
+ <h2>照這 5 步做</h2>
+ <div class="nums" data-group="step"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+ <div class="one">
+  <div class="card"><h3>先開 PowerPoint 內建範本</h3><p>點「檔案」&gt;「新增」。這些範本是為 PowerPoint 做的，字型和版面不會出問題，也不用標示出處。</p></div>
+  <div class="card"><h3>想要更多選擇，再到這三個網站</h3><p>Canva（中文介面，可線上改完再下載成 PPT）、SlidesCarnival（免註冊）、Slidesgo（模板多，有下載限制）。</p></div>
+  <div class="card"><h3>下載前先看授權那一行</h3><p>找「attribution」或「credit」這兩個字。Slidesgo 的免費使用者要保留出處頁，要拿掉就得付費。</p></div>
+  <div class="card"><h3>先看最後一頁的字型清單</h3><p>多數模板會在最後一頁列出用了哪些字型。先安裝，再改內容，版面才不會跑掉。</p></div>
+  <div class="card"><h3>刪掉用不到的版面</h3><p>留下封面、一頁一重點、比較、圖表、結尾這幾種就好，整份看起來會更一致。</p></div>
+ </div>
+</section>
+
+<section class="pg" id="s-4">
+ <h2>大家常接著問</h2>
+ <div class="split">
+  <div class="pick" data-group="faq">
+   <button>免費 PPT 模板可以商用嗎？</button><button>下載的模板打開後字型跑掉怎麼辦？</button><button>套了模板，簡報還是不好看，為什麼？</button>
+  </div>
+  <div>
+   <div class="card"><h3>免費 PPT 模板可以商用嗎？</h3><p>大多可以，但常有條件。Slidesgo 的常見問答寫明個人和商業用途都可以，免費使用者要保留標示出處的那一頁（2026-12-13 查閱）。用在客戶提案前，先看該網站的授權說明。</p></div>
+   <div class="card"><h3>下載的模板打開後字型跑掉怎麼辦？</h3><p>通常是電腦沒有安裝模板用的字型，PowerPoint 換成別的字，版面就歪掉。模板最後一頁多半會列出字型名稱，先安裝再編輯；或直接選 PowerPoint 內建的範本。</p></div>
+   <div class="card"><h3>套了模板，簡報還是不好看，為什麼？</h3><p>模板只處理顏色和字型，不會幫你決定每一頁要講什麼。先把每一頁寫成一句話，再放進模板；一頁只講一件事，字自然就少了。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pg" id="s-5">
+ <h2>模板解決不了的事</h2>
+ <div class="answer bridge"><p>模板給你顏色和字型，內容還是要自己一頁一頁填。手上已經有大綱的話，可以把同一份大綱交給免費的 AI，一次做成 PPT，或做成<mark>用網址就能分享的網頁簡報</mark>。這是課程第 2 章第 2 節「同一份大綱，做成 PPT 和網頁」在教的事。</p></div>
+ <div class="row"><a class="cta" href="zh.html">打開免費課程</a><a href="https://www.youtube.com/@AIcompound1">到 YouTube 看短影片</a></div>
+ <p class="src">《每天 1% 的 AI 複利》免費課程，每天一課，繁體中文。</p>
+ <p class="src">想照書做：<a href="https://portaly.cc/aicompound1/product/GRd6yRDSlyIHxmXK9Ncg" target="_blank" rel="noopener">電子書 NT$60（含兩個網頁模板＋一條龍技能）</a>，國外讀者可用 <a href="https://payhip.com/b/1zuRf" target="_blank" rel="noopener">Payhip US$2</a>。有問題可<a href="https://line.me/R/ti/p/@693mrvku" target="_blank" rel="noopener">傳 LINE 問我們</a>。</p>
+</section>
+</main>
+
+<footer><span class="f">每天 1% 的 AI 複利 · 更新 2026-12-13</span><span class="nav"><button id="prev">上一站</button><button id="next">下一站</button></span></footer>
+
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-5])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>(function(){try{var S='arp-zh',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

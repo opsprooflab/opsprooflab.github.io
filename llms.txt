@@ -1,0 +1,34 @@
+# AI Replaces PPT
+> An online course from Taiwan that teaches professionals to turn slide decks, reports and proposals into interactive web pages with AI instead of PowerPoint files.
+
+## Pages
+- [Home](https://opsprooflab.github.io/): one-screen overview and the three starting points
+- [Course map](https://opsprooflab.github.io/course.html): all 23 lessons on a five-zone learning map, plus quote requests
+
+## What the course covers
+A free course in 7 chapters and 23 daily lessons, using only the free tiers of ChatGPT, Gemini and Claude for chapters 1–6. It has three payoffs:
+- Payoff 1, HTML replaces PPT (chapters 1–4): free AI tools and staying safe, research with sources, the same outline as a PPT and as a web page, numbered two-level structure, two kinds of pages, interactions, saving rules as a Skill, and an offline one-file version
+- Payoff 2, publish and share (chapters 5–6): GitHub Pages, sharing a link to one slide and a QR code, and building a small web product such as a calculator, then collecting feedback
+- Payoff 3, website and automated marketing (chapter 7): a five-zone website, YouTube Shorts, X posts and replies, scheduling and weekly data review
+
+## Status
+The course map with all 23 lessons is at https://opsprooflab.github.io/course.html. All 23 lessons are free. Done-for-you decks, message support and online coaching can be requested at https://opsprooflab.github.io/course.html#6 (a real person replies; no charge before a quote). The English eBook (USD 2) with two web page templates (homepage and course map) and the concept-to-launch skill: https://payhip.com/b/Qc46s
+
+## Who is behind it
+A small Taiwan team with 10+ years of factory process improvement across Asia.
+
+## Guides
+- [How to turn a PowerPoint into a web page with AI](https://opsprooflab.github.io/turn-powerpoint-into-web-page-with-ai.html): 5 steps, a prompt to copy, and when a web page beats a .pptx file
+- [How to share a PowerPoint as a link instead of an attachment](https://opsprooflab.github.io/share-powerpoint-as-link.html): 5 steps, a message to copy, and three kinds of link compared
+- [How to send a link to one specific slide in PowerPoint or Google Slides](https://opsprooflab.github.io/link-to-specific-slide.html): 6 steps, a message to copy, and how web pages give every page its own address
+- [How to make a PowerPoint easy to read on a phone](https://opsprooflab.github.io/make-powerpoint-readable-on-phone.html): 6 steps, a prompt to copy, and landscape deck, portrait deck and web page compared
+- [Where to find free PowerPoint templates](https://opsprooflab.github.io/where-to-find-free-powerpoint-templates.html): 5 steps, four free sources compared by licence and limits, and a prompt to copy
+- [How much does presentation design cost per slide?](https://opsprooflab.github.io/presentation-design-cost-per-slide.html): 2026 prices by provider type, 5 steps to a fair quote, and a brief to copy
+- [How to write a prompt for AI slides](https://opsprooflab.github.io/how-to-write-a-prompt-for-ai-slides.html): 5 steps, a prompt to copy, and vague lines next to clear ones
+- [How to use the Morph transition in PowerPoint](https://opsprooflab.github.io/how-to-use-morph-transition-in-powerpoint.html): 5 steps, which versions have Morph, and why it can be missing or only fade
+- [What to prepare before hiring a presentation designer](https://opsprooflab.github.io/what-to-prepare-before-hiring-a-presentation-designer.html): 6 things to have ready, a brief to copy, and what missing pieces cost
+- [ChatGPT vs Gemini vs Claude for slides: which one is free?](https://opsprooflab.github.io/chatgpt-vs-gemini-vs-claude-for-slides.html): pick the free AI by where the deck ends up, what is free vs paid, and one prompt for all three
+- [How to reduce PowerPoint file size: find the heavy file first](https://opsprooflab.github.io/reduce-powerpoint-file-size.html): rename a copy to .zip, sort ppt/media by size, fix photos, video and fonts in PowerPoint, and our 18.1 MB to 3.1 MB test
+
+## Policies
+- [Terms, privacy and refunds](https://opsprooflab.github.io/terms.html)
