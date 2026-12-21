@@ -12,66 +12,118 @@
 <meta property="og:url" content="https://opsprooflab.github.io/make-powerpoint-readable-on-phone.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to make a PowerPoint easy to read on a phone","description":"Check the deck on your own phone, switch the slides to portrait, keep one idea per slide, split wide tables, and send a link. Plus: when a web page is the better format.","step":[{"@type":"HowToStep","name":"Open the deck on your own phone first","text":"Send the file or link to yourself and open it on your phone. Note every slide where you had to pinch and zoom. Those are the slides to fix."},{"@type":"HowToStep","name":"Switch the slides to portrait","text":"In PowerPoint, go to Design, select Slide Size, then Custom Slide Size, choose Portrait and select OK. PowerPoint then asks whether to Maximize the content or Ensure Fit. Ensure Fit keeps everything on the slide. The setting applies to the whole presentation."},{"@type":"HowToStep","name":"Keep one idea per slide and enlarge the text","text":"A slide with six points becomes six slides. Then raise the text size until you can read it on the phone at arm’s length without zooming."},{"@type":"HowToStep","name":"Split wide tables and charts","text":"A ten-column table cannot be read on a narrow screen. Keep the two or three columns that carry the point, give each chart its own slide, and link to the full table for anyone who needs it."},{"@type":"HowToStep","name":"Send a link, then test it on a phone again","text":"A link opens in the phone’s browser without an app or a download. Open it once more on your phone, on mobile data, before you send it to anyone else."},{"@type":"HowToStep","name":"For documents read mostly on phones, rebuild them as a web page","text":"A web page fits itself to the screen: text stays readable, steps can be tapped, and nothing needs zooming. Use the prompt below to have an AI assistant rebuild your content."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","author":{"@type": "Person", "name": "Bin Chang", "alternateName": "張原賓", "url": "https://opsprooflab.github.io/author.html"},"datePublished":"2026-12-12","dateModified":"2026-12-22","name":"How to make a PowerPoint easy to read on a phone","description":"Check the deck on your own phone, switch the slides to portrait, keep one idea per slide, split wide tables, and send a link. Plus: when a web page is the better format.","step":[{"@type":"HowToStep","name":"Open the deck on your own phone first","text":"Send the file or link to yourself and open it on your phone. Note every slide where you had to pinch and zoom. Those are the slides to fix."},{"@type":"HowToStep","name":"Switch the slides to portrait","text":"In PowerPoint, go to Design, select Slide Size, then Custom Slide Size, choose Portrait and select OK. PowerPoint then asks whether to Maximize the content or Ensure Fit. Ensure Fit keeps everything on the slide. The setting applies to the whole presentation."},{"@type":"HowToStep","name":"Keep one idea per slide and enlarge the text","text":"A slide with six points becomes six slides. Then raise the text size until you can read it on the phone at arm’s length without zooming."},{"@type":"HowToStep","name":"Split wide tables and charts","text":"A ten-column table cannot be read on a narrow screen. Keep the two or three columns that carry the point, give each chart its own slide, and link to the full table for anyone who needs it."},{"@type":"HowToStep","name":"Send a link, then test it on a phone again","text":"A link opens in the phone’s browser without an app or a download. Open it once more on your phone, on mobile data, before you send it to anyone else."},{"@type":"HowToStep","name":"For documents read mostly on phones, rebuild them as a web page","text":"A web page fits itself to the screen: text stays readable, steps can be tapped, and nothing needs zooming. Use the prompt below to have an AI assistant rebuild your content."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I make only some slides portrait?","acceptedAnswer":{"@type":"Answer","text":"No. In PowerPoint the orientation applies to the whole presentation, so you cannot mix portrait and landscape slides in one file. Make a separate portrait copy for phone readers if you still need the landscape one for a projector."}},{"@type":"Question","name":"Will switching to portrait break my layout?","acceptedAnswer":{"@type":"Answer","text":"It will move things. PowerPoint offers Maximize or Ensure Fit when you change the size, but pictures, charts and text boxes still need a check. Go through every slide after the change."}},{"@type":"Question","name":"Can I do the same in Google Slides?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open File, then Page setup, choose Custom and enter a size that is taller than it is wide. As in PowerPoint, the size applies to every slide in the deck."}},{"@type":"Question","name":"Is a PDF better than a .pptx on a phone?","acceptedAnswer":{"@type":"Answer","text":"A PDF opens more reliably and keeps your fonts, but it keeps the page shape too. A landscape slide saved as a PDF is still a small landscape page on a phone. Fix the layout first, then choose the file type."}}]}</script>
 <style>
-:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.045)}
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
 a{color:var(--lime)}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(14px,4vw,32px);background:#07080cf2;border-bottom:1px solid var(--line)}
-header b{font-weight:900;font-size:18px;letter-spacing:-.02em}header b span{color:var(--lime)}
-header a.cta,.cta{display:inline-block;padding:9px 18px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none}
-main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) clamp(16px,4vw,24px) 64px}
-.eye{color:var(--pink);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-h1{font-weight:900;font-size:clamp(30px,5.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 18px;text-wrap:balance}
-h2{font-weight:900;font-size:clamp(22px,3.4vw,28px);line-height:1.2;margin:44px 0 12px}
-p{margin:0 0 14px}
-ul.pl{margin:0 0 14px 22px}ul.pl li{margin-bottom:6px}
-.answer{border:1px solid var(--lime);border-radius:14px;padding:16px 18px;background:rgba(198,255,61,.07)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:calc(50%/var(--n,5));top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 100%/var(--n,5));transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
 .answer b{color:var(--lime)}
-ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
-ol.steps li{counter-increment:s;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px 14px 62px;position:relative}
-ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:9px;background:var(--lime);color:#07080c;font-weight:900;display:grid;place-items:center}
-ol.steps b{display:block;font-size:18px}
-pre{white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:14px 16px;font:14.5px/1.6 ui-monospace,Consolas,monospace;color:#e9ecf3;margin:10px 0 6px}
-.copy{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mut);font-weight:700}
-td:first-child{font-weight:700}
-details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;margin-bottom:10px}
-summary{font-weight:800;cursor:pointer}
-details p{margin:10px 0 2px;color:#dfe3ec}
-.end{margin-top:44px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);text-align:center}
-.end p{color:var(--mut)}
-.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.toc a{padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
-footer{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,24px) 40px;color:var(--mut);font-size:14px}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font:.82em/1.55 ui-monospace,Consolas,monospace;color:#e9ecf3}
+.copy{align-self:flex-start;flex:none}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+table.t{width:100%;border-collapse:collapse;font-size:.95em}table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}table.t th{color:var(--mut);font-weight:700}table.t td b{color:var(--lime)}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-weight:800}.bars i{display:block;height:26px;border-radius:8px}
+.msgnote{color:var(--mut)}
+@media (min-width:641px){.pick.six{gap:6px}.pick.six button{padding:8px 12px;font-size:.92em}}
+@media (max-width:640px){.card dt{white-space:normal;max-width:6.4em}.card dl{gap:4px 10px}}
+@media (max-width:640px) and (max-height:700px){header{padding:5px 14px}.eye{display:none}h1{font-size:19px}main{padding-top:6px}.pick button{height:38px;width:38px}.card{padding:9px 12px;gap:5px}.card.on{font-size:.88em;line-height:1.45}.src{font-size:10.5px;line-height:1.35}.answer{padding:10px 12px;font-size:.92em;line-height:1.5}.row a{font-size:.9em}pre{padding:8px 10px;font-size:.72em;line-height:1.4}footer{padding:3px 14px 6px}section.pg{gap:7px}h2{font-size:15px}}
 </style>
-</head>
-<body>
+<!--byl-done--></head>
+<body style="--n:6">
 <header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/course.html">Free course</a></header>
+<nav class="route" id="route" aria-label="The six stops on this page"><i class="fill"></i><button data-i="0"><b>1</b><span>Zoom it</span></button><button data-i="1"><b>2</b><span>6 steps</span></button><button data-i="2"><b>3</b><span>Prompt</span></button><button data-i="3"><b>4</b><span>Formats</span></button><button data-i="4"><b>5</b><span>FAQ</span></button><button data-i="5"><b>6</b><span>Next</span></button></nav>
+<div class="top"><div class="eye">HOW TO · SLIDES ON A PHONE</div><h1>How to make a PowerPoint easy to read on a phone</h1></div>
 <main>
-<div class="eye">Guide · 6 steps</div>
-<h1>How to make a PowerPoint easy to read on a phone</h1>
-<div class="answer"><p style="margin:0"><b>Short answer:</b> open the deck on your own phone and note where you had to zoom. Switch the slides to portrait (<b>Design &gt; Slide Size &gt; Custom Slide Size &gt; Portrait</b>), keep one idea per slide, split wide tables, and send a link instead of a file. If most of your readers are on phones, rebuild the content as a web page, which fits itself to any screen.</p></div>
-
-<h2>The 6 steps</h2>
-<ol class="steps">
-<li><b>Open the deck on your own phone first</b>Send the file or link to yourself and open it on your phone. Note every slide where you had to pinch and zoom. Those are the slides to fix.</li>
-<li><b>Switch the slides to portrait</b>In PowerPoint, go to Design, select Slide Size, then Custom Slide Size, choose Portrait and select OK. PowerPoint then asks whether to Maximize the content or Ensure Fit. Ensure Fit keeps everything on the slide. The setting applies to the whole presentation.</li>
-<li><b>Keep one idea per slide and enlarge the text</b>A slide with six points becomes six slides. Then raise the text size until you can read it on the phone at arm’s length without zooming.</li>
-<li><b>Split wide tables and charts</b>A ten-column table cannot be read on a narrow screen. Keep the two or three columns that carry the point, give each chart its own slide, and link to the full table for anyone who needs it.</li>
-<li><b>Send a link, then test it on a phone again</b>A link opens in the phone’s browser without an app or a download. Open it once more on your phone, on mobile data, before you send it to anyone else.</li>
-<li><b>For documents read mostly on phones, rebuild them as a web page</b>A web page fits itself to the screen: text stays readable, steps can be tapped, and nothing needs zooming. Use the prompt below to have an AI assistant rebuild your content.</li>
-</ol>
-<p style="margin-top:14px">Related guides: <a href="/share-powerpoint-as-link.html">How to share a PowerPoint as a link</a> · <a href="/turn-powerpoint-into-web-page-with-ai.html">How to turn a PowerPoint into a web page with AI</a> · <a href="/link-to-specific-slide.html">How to link to one specific slide</a>.</p>
-
-<h2>A prompt you can copy</h2>
-<pre id="prompt">Rebuild the content below as one self-contained HTML file made for phones first.
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>Short answer:</b> open the deck on your own phone and note <mark>where you had to zoom</mark>. Switch the slides to portrait (<b>Design → Slide Size → Custom Slide Size → Portrait</b>), keep one idea per slide, split wide tables, and send a link instead of a file. If most of your readers are on phones, rebuild the content as a web page, which fits itself to any screen.</p></div>
+ <div class="go"><button data-go="1">Fix it in 6 steps<small>tap a step</small></button><button data-go="2">Copy a prompt<small>AI rebuilds it for phones</small></button><button data-go="3">Three formats<small>landscape, portrait, web page</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>6 steps. Tap one</h2><div class="split"><div class="pick six" data-group="steps"><button>1. Zoom test</button><button>2. Go portrait</button><button>3. One idea each</button><button>4. Split tables</button><button>5. Send and retest</button><button>6. Mostly phones?</button></div><div>
+<div class="card"><h3>1. Open the deck on your own phone first</h3><p>Send the file or link to yourself and open it on your phone. Note every slide where you had to pinch and zoom. Those are the slides to fix.</p></div>
+<div class="card"><h3>2. Switch the slides to portrait</h3><p>In PowerPoint, go to Design, select Slide Size, then Custom Slide Size, choose Portrait and select OK. PowerPoint then asks whether to Maximize the content or Ensure Fit. Ensure Fit keeps everything on the slide. The setting applies to the whole presentation.</p></div>
+<div class="card"><h3>3. Keep one idea per slide and enlarge the text</h3><p>A slide with six points becomes six slides. Then raise the text size until you can read it on the phone at arm’s length without zooming.</p></div>
+<div class="card"><h3>4. Split wide tables and charts</h3><p>A ten-column table cannot be read on a narrow screen. Keep the two or three columns that carry the point, give each chart its own slide, and link to the full table for anyone who needs it.</p></div>
+<div class="card"><h3>5. Send a link, then test it on a phone again</h3><p>A link opens in the phone’s browser without an app or a download. Open it once more on your phone, on mobile data, before you send it to anyone else.</p></div>
+<div class="card"><h3>6. For documents read mostly on phones, rebuild them as a web page</h3><p>A web page fits itself to the screen: text stays readable, steps can be tapped, and nothing needs zooming. Use the prompt below to have an AI assistant rebuild your content.</p></div>
+</div></div><p class="src">PowerPoint steps follow Microsoft's <a href="https://support.microsoft.com/en-us/powerpoint/change-the-page-layout">Change the page layout</a>; the Google Slides answer follows <a href="https://support.google.com/docs/answer/3447672">Change slide size</a> (checked 2026-12-22). See also <a href="/share-powerpoint-as-link.html">how to share a PowerPoint as a link</a>.</p></section>
+<section class="pg" id="s-3"><h2>A prompt that rebuilds it for phones</h2><pre id="prompt">Rebuild the content below as one self-contained HTML file made for phones first.
 
 Rules:
 - One screen at a time, no long scrolling. Put the outline in a bar at the top; tapping a section swaps the content in place.
@@ -81,36 +133,46 @@ Rules:
 - No external files or libraries. It must also work on a laptop.
 
 Content:
-[paste the text of your slides here]</pre>
-<button class="copy" id="copy">Copy the prompt</button>
-
-<h2>Three formats on a phone, compared</h2>
-<div class="tw"><table>
-<tr><th></th><th>Landscape deck</th><th>Portrait deck</th><th>Web page</th></tr>
-<tr><td>Text size on a phone</td><td>Small, needs zooming</td><td>Readable if you enlarge it</td><td>Adjusts to the screen</td></tr>
-<tr><td>Wide tables</td><td>Unreadable without zooming</td><td>Need to be cut down</td><td>Can become cards, one row each</td></tr>
-<tr><td>Moving around</td><td>Swipe slide by slide</td><td>Swipe slide by slide</td><td>Tap the outline to jump</td></tr>
-<tr><td>Also works on a projector</td><td>Yes</td><td>Poorly, it is the wrong shape</td><td>Yes, the same page adapts</td></tr>
-<tr><td>Best for</td><td>Presenting in a room</td><td>Decks that are only read on phones</td><td>Reports, proposals and handbooks read on any device</td></tr>
-</table></div>
-
-<h2>Questions people ask</h2>
-<details><summary>Can I make only some slides portrait?</summary><p>No. In PowerPoint the orientation applies to the whole presentation, so you cannot mix portrait and landscape slides in one file. Make a separate portrait copy for phone readers if you still need the landscape one for a projector.</p></details>
-<details><summary>Will switching to portrait break my layout?</summary><p>It will move things. PowerPoint offers Maximize or Ensure Fit when you change the size, but pictures, charts and text boxes still need a check. Go through every slide after the change.</p></details>
-<details><summary>Can I do the same in Google Slides?</summary><p>Yes. Open File, then Page setup, choose Custom and enter a size that is taller than it is wide. As in PowerPoint, the size applies to every slide in the deck.</p></details>
-<details><summary>Is a PDF better than a .pptx on a phone?</summary><p>A PDF opens more reliably and keeps your fonts, but it keeps the page shape too. A landscape slide saved as a PDF is still a small landscape page on a phone. Fix the layout first, then choose the file type.</p></details>
-
-<div class="end">
-<h2 style="margin-top:0">Want pages that read well on any phone?</h2>
-<p>The course shows how to turn decks, reports and proposals into web pages with AI. All 23 lessons are free on the course map.</p>
-<p><a class="cta" href="/course.html">Start lesson 1</a></p>
-<p style="margin-top:14px"><a href="https://youtube.com/shorts/dSLNPzxsLCU">Watch "one screen, tap to switch" on YouTube</a></p>
-<p style="margin-top:14px">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>.</p>
-</div>
+[paste the text of your slides here]</pre><button class="cta copy" id="copy">Copy the prompt</button></section>
+<section class="pg" id="s-4"><h2>Three formats on a phone. Tap one</h2><div class="split"><div class="pick" data-group="cmp"><button>Landscape deck</button><button>Portrait deck</button><button>Web page</button></div><div>
+<div class="card"><h3>Landscape deck</h3><dl><dt>Text size on a phone</dt><dd>Small, needs zooming</dd><dt>Wide tables</dt><dd>Unreadable without zooming</dd><dt>Moving around</dt><dd>Swipe slide by slide</dd><dt>Also works on a projector</dt><dd>Yes</dd><dt>Best for</dt><dd><mark>Presenting in a room</mark></dd></dl></div>
+<div class="card"><h3>Portrait deck</h3><dl><dt>Text size on a phone</dt><dd>Readable if you enlarge it</dd><dt>Wide tables</dt><dd>Need to be cut down</dd><dt>Moving around</dt><dd>Swipe slide by slide</dd><dt>Also works on a projector</dt><dd>Poorly, it is the wrong shape</dd><dt>Best for</dt><dd><mark>Decks that are only read on phones</mark></dd></dl></div>
+<div class="card"><h3>Web page</h3><dl><dt>Text size on a phone</dt><dd>Adjusts to the screen</dd><dt>Wide tables</dt><dd>Can become cards, one row each</dd><dt>Moving around</dt><dd>Tap the outline to jump</dd><dt>Also works on a projector</dt><dd>Yes, the same page adapts</dd><dt>Best for</dt><dd><mark>Reports, proposals and handbooks read on any device</mark></dd></dl></div>
+</div></div></section>
+<section class="pg" id="s-5"><h2>Questions people ask</h2><div class="split"><div class="pick" data-group="faq"><button>Can I make only some slides portrait?</button><button>Will switching to portrait break my layout?</button><button>Can I do the same in Google Slides?</button><button>Is a PDF better than a .pptx on a phone?</button></div><div>
+<div class="card"><h3>Can I make only some slides portrait?</h3><p>No. In PowerPoint the orientation applies to the whole presentation, so you cannot mix portrait and landscape slides in one file. Make a separate portrait copy for phone readers if you still need the landscape one for a projector.</p></div>
+<div class="card"><h3>Will switching to portrait break my layout?</h3><p>It will move things. PowerPoint offers Maximize or Ensure Fit when you change the size, but pictures, charts and text boxes still need a check. Go through every slide after the change.</p></div>
+<div class="card"><h3>Can I do the same in Google Slides?</h3><p>Yes. Open File, then Page setup, choose Custom and enter a size that is taller than it is wide. As in PowerPoint, the size applies to every slide in the deck.</p></div>
+<div class="card"><h3>Is a PDF better than a .pptx on a phone?</h3><p>A PDF opens more reliably and keeps your fonts, but it keeps the page shape too. A landscape slide saved as a PDF is still a small landscape page on a phone. Fix the layout first, then choose the file type.</p></div>
+</div></div></section>
+<section class="pg" id="s-6"><h2>Want pages that read well on any phone?</h2><div class="answer bridge" style="flex:none"><p><b>Remember one thing:</b> if you had to zoom, so will your reader. Fix those slides first. When most readers are on phones, <b>a web page fits the screen by itself</b> and the same page still works on a projector: <a href="/turn-powerpoint-into-web-page-with-ai.html">how to turn a PowerPoint into a web page with AI</a>. The free lessons on <a href="/course.html">the course map</a> go through it step by step.</p></div><div class="row"><a class="cta" href="/course.html">Start lesson 1</a><a href="https://youtube.com/shorts/dSLNPzxsLCU">Watch the short version</a></div><p class="src">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>. <a href="/terms.html">Terms, privacy &amp; refunds</a>.</p></section>
 </main>
-<footer><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · <a href="/terms.html">Terms, privacy &amp; refunds</a> · Updated 2026-12-12</footer>
+<footer><span class="f"><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · Published 2026-12-12 · Updated 2026-12-22 · Editor: <a href="/author.html" rel="author" style="color:inherit;text-decoration:underline">Bin Chang</a></span><span class="nav"><button id="prev">Back</button><button id="next">Next</button></span></footer>
 <script>
-document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
 </script>
 <script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
 </body>

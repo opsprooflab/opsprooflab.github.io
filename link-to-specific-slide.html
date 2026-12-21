@@ -12,101 +12,163 @@
 <meta property="og:url" content="https://opsprooflab.github.io/link-to-specific-slide.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to send a link to one specific slide in PowerPoint or Google Slides","description":"Open the deck online, go to the slide, copy the link that points at that slide, test it, and send it with one line. Plus: how web pages give every page its own address.","step":[{"@type":"HowToStep","name":"Put the deck online","text":"A link to one slide only works when the deck lives online. Save the PowerPoint file to OneDrive or SharePoint, or open it in Google Slides."},{"@type":"HowToStep","name":"Go to the slide you want people to see","text":"Open the deck in the browser and click the slide in the thumbnail strip on the left, so it is the one on screen."},{"@type":"HowToStep","name":"Copy the link for that slide","text":"In PowerPoint with Microsoft 365, right-click the slide thumbnail and choose \"Link to this Slide\". In Google Slides, copy the address from the browser bar while that slide is open: it ends with the id of the slide."},{"@type":"HowToStep","name":"Test the link in a private window","text":"Paste the link into a private browser window. Check two things: it opens without asking you to sign in, and it lands on the right slide. Then try it on your phone."},{"@type":"HowToStep","name":"Send it with one line of context","text":"Say what the slide shows and what you need. Put the link on its own line, as in the message below."},{"@type":"HowToStep","name":"For documents people come back to, give every page its own address","text":"If people keep asking \"which slide was it?\", rebuild the content as a web page. Each page gets a short address ending such as #p2-3, so anyone can bookmark it, forward it, or link to it from another document."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","author":{"@type": "Person", "name": "Bin Chang", "alternateName": "張原賓", "url": "https://opsprooflab.github.io/author.html"},"datePublished":"2026-12-11","dateModified":"2026-12-22","name":"How to send a link to one specific slide in PowerPoint or Google Slides","description":"Open the deck online, go to the slide, copy the link that points at that slide, test it, and send it with one line. Plus: how web pages give every page its own address.","step":[{"@type":"HowToStep","name":"Put the deck online","text":"A link to one slide only works when the deck lives online. Save the PowerPoint file to OneDrive or SharePoint, or open it in Google Slides."},{"@type":"HowToStep","name":"Go to the slide you want people to see","text":"Open the deck in the browser and click the slide in the thumbnail strip on the left, so it is the one on screen."},{"@type":"HowToStep","name":"Copy the link for that slide","text":"In PowerPoint with Microsoft 365, right-click the slide thumbnail and choose \"Link to this Slide\". In Google Slides, copy the address from the browser bar while that slide is open: it ends with the id of the slide."},{"@type":"HowToStep","name":"Test the link in a private window","text":"Paste the link into a private browser window. Check two things: it opens without asking you to sign in, and it lands on the right slide. Then try it on your phone."},{"@type":"HowToStep","name":"Send it with one line of context","text":"Say what the slide shows and what you need. Put the link on its own line, as in the message below."},{"@type":"HowToStep","name":"For documents people come back to, give every page its own address","text":"If people keep asking \"which slide was it?\", rebuild the content as a web page. Each page gets a short address ending such as #p2-3, so anyone can bookmark it, forward it, or link to it from another document."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a slide link still work if I reorder the slides?","acceptedAnswer":{"@type":"Answer","text":"In both PowerPoint and Google Slides the link points at the slide itself, not at its position, so moving the slide normally keeps the link working. If you delete the slide, the link opens the deck without landing on it. Test again after big edits."}},{"@type":"Question","name":"Why does my link open the first slide instead?","acceptedAnswer":{"@type":"Answer","text":"Most often the link was copied from the Share button, which points at the whole deck. Go to the slide and copy the slide link or the browser address again. Some chat and mail apps also cut off the end of a long address, so paste the link on its own line."}},{"@type":"Question","name":"Can I link to a slide in a .pptx file sent as an attachment?","acceptedAnswer":{"@type":"Answer","text":"No. A file sitting in an inbox has no address, so there is nothing for a link to point at. You can only tell people the slide number. That is one more reason to send a link instead of a file."}},{"@type":"Question","name":"Can a link open one slide and hide the rest?","acceptedAnswer":{"@type":"Answer","text":"No. A slide link opens the whole deck at that slide, and the reader can still move to the others. If only one slide should be seen, copy it into a new file and share that, or publish that part as its own page."}}]}</script>
 <style>
-:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.045)}
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
 a{color:var(--lime)}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(14px,4vw,32px);background:#07080cf2;border-bottom:1px solid var(--line)}
-header b{font-weight:900;font-size:18px;letter-spacing:-.02em}header b span{color:var(--lime)}
-header a.cta,.cta{display:inline-block;padding:9px 18px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none}
-main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) clamp(16px,4vw,24px) 64px}
-.eye{color:var(--pink);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-h1{font-weight:900;font-size:clamp(30px,5.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:8px 0 18px;text-wrap:balance}
-h2{font-weight:900;font-size:clamp(22px,3.4vw,28px);line-height:1.2;margin:44px 0 12px}
-p{margin:0 0 14px}
-ul.pl{margin:0 0 14px 22px}ul.pl li{margin-bottom:6px}
-.answer{border:1px solid var(--lime);border-radius:14px;padding:16px 18px;background:rgba(198,255,61,.07)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:calc(50%/var(--n,5));top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 100%/var(--n,5));transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
 .answer b{color:var(--lime)}
-ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
-ol.steps li{counter-increment:s;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px 14px 62px;position:relative}
-ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:9px;background:var(--lime);color:#07080c;font-weight:900;display:grid;place-items:center}
-ol.steps b{display:block;font-size:18px}
-pre{white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:14px 16px;font:14.5px/1.6 ui-monospace,Consolas,monospace;color:#e9ecf3;margin:10px 0 6px}
-.copy{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mut);font-weight:700}
-td:first-child{font-weight:700}
-details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;margin-bottom:10px}
-summary{font-weight:800;cursor:pointer}
-details p{margin:10px 0 2px;color:#dfe3ec}
-.end{margin-top:44px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);text-align:center}
-.end p{color:var(--mut)}
-.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.toc a{padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
-footer{max-width:760px;margin:0 auto;padding:0 clamp(16px,4vw,24px) 40px;color:var(--mut);font-size:14px}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font:.82em/1.55 ui-monospace,Consolas,monospace;color:#e9ecf3}
+.copy{align-self:flex-start;flex:none}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+table.t{width:100%;border-collapse:collapse;font-size:.95em}table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}table.t th{color:var(--mut);font-weight:700}table.t td b{color:var(--lime)}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-weight:800}.bars i{display:block;height:26px;border-radius:8px}
+.msgnote{color:var(--mut)}
+@media (min-width:641px){.pick.six{gap:6px}.pick.six button{padding:8px 12px;font-size:.92em}}
+@media (max-width:640px){.card dt{white-space:normal;max-width:6.4em}.card dl{gap:4px 10px}}
+@media (max-width:640px) and (max-height:700px){header{padding:5px 14px}.eye{display:none}h1{font-size:19px}main{padding-top:6px}.pick button{height:38px;width:38px}.card{padding:9px 12px;gap:5px}.card.on{font-size:.88em;line-height:1.45}.src{font-size:10.5px;line-height:1.35}.answer{padding:10px 12px;font-size:.92em;line-height:1.5}.row a{font-size:.9em}pre{padding:8px 10px;font-size:.72em;line-height:1.4}footer{padding:3px 14px 6px}section.pg{gap:7px}h2{font-size:15px}}
 </style>
-</head>
-<body>
+<!--byl-done--></head>
+<body style="--n:6">
 <header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/course.html">Free course</a></header>
+<nav class="route" id="route" aria-label="The six stops on this page"><i class="fill"></i><button data-i="0"><b>1</b><span>One slide</span></button><button data-i="1"><b>2</b><span>6 steps</span></button><button data-i="2"><b>3</b><span>Message</span></button><button data-i="3"><b>4</b><span>Compare</span></button><button data-i="4"><b>5</b><span>FAQ</span></button><button data-i="5"><b>6</b><span>Next</span></button></nav>
+<div class="top"><div class="eye">HOW TO · LINK TO ONE SLIDE</div><h1>How to send a link to one specific slide in PowerPoint or Google Slides</h1></div>
 <main>
-<div class="eye">Guide · 6 steps</div>
-<h1>How to send a link to one specific slide in PowerPoint or Google Slides</h1>
-<div class="answer"><p style="margin:0"><b>Short answer:</b> put the deck online, open the slide you mean, and copy the link that points at that slide: <b>Link to this Slide</b> in PowerPoint with Microsoft 365, or the browser address in Google Slides. Test it in a private window before you send it. If people often need to point at one page of your document, rebuild it as a web page where every page has its own address.</p></div>
-
-<h2>The 6 steps</h2>
-<ol class="steps">
-<li><b>Put the deck online</b>A link to one slide only works when the deck lives online. Save the PowerPoint file to OneDrive or SharePoint, or open it in Google Slides.</li>
-<li><b>Go to the slide you want people to see</b>Open the deck in the browser and click the slide in the thumbnail strip on the left, so it is the one on screen.</li>
-<li><b>Copy the link for that slide</b>In PowerPoint with Microsoft 365, right-click the slide thumbnail and choose "Link to this Slide". In Google Slides, copy the address from the browser bar while that slide is open: it ends with the id of the slide.</li>
-<li><b>Test the link in a private window</b>Paste the link into a private browser window. Check two things: it opens without asking you to sign in, and it lands on the right slide. Then try it on your phone.</li>
-<li><b>Send it with one line of context</b>Say what the slide shows and what you need. Put the link on its own line, as in the message below.</li>
-<li><b>For documents people come back to, give every page its own address</b>If people keep asking "which slide was it?", rebuild the content as a web page. Each page gets a short address ending such as #p2-3, so anyone can bookmark it, forward it, or link to it from another document.</li>
-</ol>
-<p style="margin-top:14px">Related guides: <a href="/share-powerpoint-as-link.html">How to share a PowerPoint as a link</a> · <a href="/turn-powerpoint-into-web-page-with-ai.html">How to turn a PowerPoint into a web page with AI</a>.</p>
-
-<h2>A message you can copy</h2>
-<pre id="prompt">Hi [name],
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>Short answer:</b> put the deck online, open the slide you mean, and copy the link that points at <mark>that slide</mark>: right-click it and choose <b>Link to this Slide</b> in PowerPoint with Microsoft 365, or copy the browser address in Google Slides. Test it in a private window before you send it. The reader still gets the whole deck; the link only decides where they land.</p></div>
+ <div class="go"><button data-go="1">Do it in 6 steps<small>tap a step</small></button><button data-go="2">Copy a message<small>link plus one clear ask</small></button><button data-go="3">Three kinds of link<small>which one fits</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>6 steps. Tap one</h2><div class="split"><div class="pick six" data-group="steps"><button>1. Put it online</button><button>2. Open the slide</button><button>3. Copy its link</button><button>4. Test it</button><button>5. Send it</button><button>6. Often reused?</button></div><div>
+<div class="card"><h3>1. Put the deck online</h3><p>A link to one slide only works when the deck lives online. Save the PowerPoint file to OneDrive or SharePoint, or open it in Google Slides.</p></div>
+<div class="card"><h3>2. Go to the slide you want people to see</h3><p>Open the deck in the browser and click the slide in the thumbnail strip on the left, so it is the one on screen.</p></div>
+<div class="card"><h3>3. Copy the link for that slide</h3><p>In PowerPoint with Microsoft 365, right-click the slide thumbnail and choose "Link to this Slide". In Google Slides, copy the address from the browser bar while that slide is open: it ends with the id of the slide.</p></div>
+<div class="card"><h3>4. Test the link in a private window</h3><p>Paste the link into a private browser window. Check two things: it opens without asking you to sign in, and it lands on the right slide. Then try it on your phone.</p></div>
+<div class="card"><h3>5. Send it with one line of context</h3><p>Say what the slide shows and what you need. Put the link on its own line, as in the message below.</p></div>
+<div class="card"><h3>6. For documents people come back to, give every page its own address</h3><p>If people keep asking "which slide was it?", rebuild the content as a web page. Each page gets a short address ending such as #p2-3, so anyone can bookmark it, forward it, or link to it from another document.</p></div>
+</div></div><p class="src">PowerPoint steps follow Microsoft's <a href="https://support.microsoft.com/en-US/PowerPoint/share-a-link-to-a-specific-slide">Share a link to a specific slide</a> (checked 2026-12-22). Not on OneDrive yet? See <a href="/share-powerpoint-as-link.html">how to share a PowerPoint as a link</a>.</p></section>
+<section class="pg" id="s-3"><h2>A message you can copy</h2><pre id="prompt">Hi [name],
 
 The numbers you asked about are on this slide. The link opens straight on it:
 [paste the slide link]
 
 What I need from you: [one decision or answer] by [date].
-The rest of the deck is there if you want the background, but this slide is the one that matters.</pre>
-<button class="copy" id="copy">Copy the message</button>
-
-<h2>Three ways to point at one page, compared</h2>
-<div class="tw"><table>
-<tr><th></th><th>PowerPoint (Microsoft 365)</th><th>Google Slides</th><th>Web page</th></tr>
-<tr><td>How you get the link</td><td>Right-click the slide, Link to this Slide</td><td>Copy the browser address on that slide</td><td>Each page has an address like page.html#p2-3</td></tr>
-<tr><td>Where the file must be</td><td>OneDrive or SharePoint</td><td>Google Drive</td><td>Published online</td></tr>
-<tr><td>What the reader lands on</td><td>The deck, opened at that slide</td><td>The deck, opened at that slide</td><td>That page, sized for their screen</td></tr>
-<tr><td>Sign-in</td><td>Depends on your sharing setting</td><td>Depends on your sharing setting</td><td>None for a public page</td></tr>
-<tr><td>Best for</td><td>Teams already on Microsoft 365</td><td>Teams already on Google Workspace</td><td>Reports, handbooks and proposals people return to</td></tr>
-</table></div>
-
-<h2>Questions people ask</h2>
-<details><summary>Does a slide link still work if I reorder the slides?</summary><p>In both PowerPoint and Google Slides the link points at the slide itself, not at its position, so moving the slide normally keeps the link working. If you delete the slide, the link opens the deck without landing on it. Test again after big edits.</p></details>
-<details><summary>Why does my link open the first slide instead?</summary><p>Most often the link was copied from the Share button, which points at the whole deck. Go to the slide and copy the slide link or the browser address again. Some chat and mail apps also cut off the end of a long address, so paste the link on its own line.</p></details>
-<details><summary>Can I link to a slide in a .pptx file sent as an attachment?</summary><p>No. A file sitting in an inbox has no address, so there is nothing for a link to point at. You can only tell people the slide number. That is one more reason to send a link instead of a file.</p></details>
-<details><summary>Can a link open one slide and hide the rest?</summary><p>No. A slide link opens the whole deck at that slide, and the reader can still move to the others. If only one slide should be seen, copy it into a new file and share that, or publish that part as its own page.</p></details>
-
-<div class="end">
-<h2 style="margin-top:0">Want every page to have its own link?</h2>
-<p>The course shows how to turn decks, reports and proposals into web pages with AI. All 23 lessons are free on the course map.</p>
-<p><a class="cta" href="/course.html">Start lesson 1</a></p>
-<p style="margin-top:14px"><a href="https://youtube.com/shorts/BfPgvD0FwWs">Watch "give every page its own link" in 21 seconds on YouTube</a></p>
-<p style="margin-top:14px">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>.</p>
-</div>
+The rest of the deck is there if you want the background, but this slide is the one that matters.</pre><button class="cta copy" id="copy">Copy the message</button></section>
+<section class="pg" id="s-4"><h2>Three ways to point at one page. Tap one</h2><div class="split"><div class="pick" data-group="cmp"><button>PowerPoint (Microsoft 365)</button><button>Google Slides</button><button>Web page</button></div><div>
+<div class="card"><h3>PowerPoint (Microsoft 365)</h3><dl><dt>How you get the link</dt><dd>Right-click the slide, Link to this Slide</dd><dt>Where the file must be</dt><dd>OneDrive or SharePoint</dd><dt>What the reader lands on</dt><dd>The deck, opened at that slide</dd><dt>Sign-in</dt><dd>Depends on your sharing setting</dd><dt>Best for</dt><dd><mark>Teams already on Microsoft 365</mark></dd></dl></div>
+<div class="card"><h3>Google Slides</h3><dl><dt>How you get the link</dt><dd>Copy the browser address on that slide</dd><dt>Where the file must be</dt><dd>Google Drive</dd><dt>What the reader lands on</dt><dd>The deck, opened at that slide</dd><dt>Sign-in</dt><dd>Depends on your sharing setting</dd><dt>Best for</dt><dd><mark>Teams already on Google Workspace</mark></dd></dl></div>
+<div class="card"><h3>Web page</h3><dl><dt>How you get the link</dt><dd>Each page has an address like page.html#p2-3</dd><dt>Where the file must be</dt><dd>Published online</dd><dt>What the reader lands on</dt><dd>That page, sized for their screen</dd><dt>Sign-in</dt><dd>None for a public page</dd><dt>Best for</dt><dd><mark>Reports, handbooks and proposals people return to</mark></dd></dl></div>
+</div></div></section>
+<section class="pg" id="s-5"><h2>Questions people ask</h2><div class="split"><div class="pick" data-group="faq"><button>Does a slide link still work if I reorder the slides?</button><button>Why does my link open the first slide instead?</button><button>Can I link to a slide in a .pptx file sent as an attachment?</button><button>Can a link open one slide and hide the rest?</button></div><div>
+<div class="card"><h3>Does a slide link still work if I reorder the slides?</h3><p>In both PowerPoint and Google Slides the link points at the slide itself, not at its position, so moving the slide normally keeps the link working. If you delete the slide, the link opens the deck without landing on it. Test again after big edits.</p></div>
+<div class="card"><h3>Why does my link open the first slide instead?</h3><p>Most often the link was copied from the Share button, which points at the whole deck. Go to the slide and copy the slide link or the browser address again. Some chat and mail apps also cut off the end of a long address, so paste the link on its own line.</p></div>
+<div class="card"><h3>Can I link to a slide in a .pptx file sent as an attachment?</h3><p>No. A file sitting in an inbox has no address, so there is nothing for a link to point at. You can only tell people the slide number. That is one more reason to send a link instead of a file.</p></div>
+<div class="card"><h3>Can a link open one slide and hide the rest?</h3><p>No. A slide link opens the whole deck at that slide, and the reader can still move to the others. If only one slide should be seen, copy it into a new file and share that, or publish that part as its own page.</p></div>
+</div></div></section>
+<section class="pg" id="s-6"><h2>Want every page to have its own link?</h2><div class="answer bridge" style="flex:none"><p><b>Remember one thing:</b> copy the link from the slide, not from the Share button. The Share button points at the whole deck. If people keep asking “which slide was it?”, rebuild the content as a web page, where <b>every page has its own address</b>. Start with <a href="/turn-powerpoint-into-web-page-with-ai.html">how to turn a PowerPoint into a web page with AI</a>, or take the free lessons on <a href="/course.html">the course map</a>.</p></div><div class="row"><a class="cta" href="/course.html">Start lesson 1</a><a href="https://youtube.com/shorts/BfPgvD0FwWs">Watch the 21-second version</a></div><p class="src">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>. <a href="/terms.html">Terms, privacy &amp; refunds</a>.</p></section>
 </main>
-<footer><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · <a href="/terms.html">Terms, privacy &amp; refunds</a> · Updated 2026-12-11</footer>
+<footer><span class="f"><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · Published 2026-12-11 · Updated 2026-12-22 · Editor: <a href="/author.html" rel="author" style="color:inherit;text-decoration:underline">Bin Chang</a></span><span class="nav"><button id="prev">Back</button><button id="next">Next</button></span></footer>
 <script>
-document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
 </script>
 <script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
 </body>

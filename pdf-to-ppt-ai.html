@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF 可以用 AI 轉成簡報嗎？先看頁面是橫的還是直的（2026）</title>
+<meta name="description" content="可以，但先看頁面形狀。橫的 16:9 頁面原本就是投影片，用轉檔工具一頁變一張；直的、整頁文字的是報告，請 AI 一張投影片一句話，再逐一核對數字。我們實測 9 頁報告：45 秒內變 10 張，有 1 張改動了事實。">
+<link rel="canonical" href="https://opsprooflab.github.io/pdf-to-ppt-ai.html">
+<meta property="og:title" content="PDF 可以用 AI 轉成簡報嗎？先看頁面是橫的還是直的">
+<meta property="og:description" content="橫的頁面直接轉檔；直的文字頁請 AI 做大綱，再逐一核對數字。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://opsprooflab.github.io/pdf-to-ppt-ai.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo","author":{"@type": "Person", "name": "張原賓", "alternateName": "Bin Chang", "url": "https://opsprooflab.github.io/author-zh.html"}, "inLanguage": "zh-Hant-TW", "name": "怎麼用 AI 把 PDF 變成簡報", "description": "先看頁面形狀，選轉檔或 AI 大綱，最後逐一核對數字。", "datePublished": "2026-12-21", "step": [{"@type": "HowToStep", "name": "看頁面形狀", "text": "橫的 16:9 頁面代表原本是投影片；直的、整頁段落代表原本是報告。"}, {"@type": "HowToStep", "name": "投影片：直接轉檔", "text": "用 PDF 轉 PowerPoint 工具，一頁變一張投影片，版面照搬。"}, {"@type": "HowToStep", "name": "報告：把文字複製出來", "text": "把 PDF 的文字（或需要的那幾頁）複製出來。"}, {"@type": "HowToStep", "name": "請 AI 一張一句話", "text": "貼給聊天型 AI，要求一張投影片一句話、保留每個數字的出處與日期、最後列出改過或刪掉的數字。"}, {"@type": "HowToStep", "name": "逐一核對數字", "text": "開始排版前，拿每一張投影片的數字和說法對照 PDF。"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hant-TW", "mainEntity": [{"@type": "Question", "name": "PDF 可以用 AI 轉成 PPT 嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。PDF 頁面如果是橫的投影片，用 Adobe Acrobat 線上的 PDF 轉 PPT 之類的轉檔工具，一頁就變一張投影片。如果是整頁文字的報告，把文字貼給 ChatGPT、Gemini 或 Claude，請它一張投影片只寫一句話，再拿 PDF 逐一核對數字（2026-12-21 查）。"}}, {"@type": "Question", "name": "有免費的 PDF 轉 PPT 工具嗎？", "acceptedAnswer": {"@type": "Answer", "text": "Adobe 線上的 PDF 轉 PPT 用免費帳號可以有限度使用；它只照搬版面，不會幫你濃縮。把報告濃縮成投影片要靠聊天型 AI，免費方案有使用量限制。用之前先看各家的方案頁（2026-12-21 查）。"}}, {"@type": "Question", "name": "PowerPoint 的 Copilot 可以用 PDF 做簡報嗎？", "acceptedAnswer": {"@type": "Answer", "text": "要公司版授權才行。微軟的常見問題寫到，Copilot 在 PowerPoint 可以用 Word 檔建立簡報；有 Microsoft 365 Copilot（工作）授權才能選 PDF，個人的 Copilot Pro 只支援單一 Word 檔（2026-12-21 查）。"}}, {"@type": "Question", "name": "PDF 轉成 PPT 之後版面很亂怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "通常是因為那份 PDF 本來就不是投影片。Adobe 也寫到，從 PowerPoint 匯出的 PDF 轉回來效果最好，掃描檔和自訂版面要再手動整理。如果是報告，與其轉檔，不如先請 AI 做大綱，再重新做投影片。"}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 'Noto Sans TC',Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:8.333%;right:8.333%;top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:8.333%;top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 16.667%);transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+.line{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;background:#06C755;color:#fff;font-weight:900;text-decoration:none}.line b{background:#fff;color:#06C755;border-radius:4px;padding:0 4px;font:800 11px Inter,sans-serif}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.svc div{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;line-height:1.45}.svc b{display:block}
+@media (max-width:640px){.svc{grid-template-columns:1fr;gap:6px}.svc div{padding:6px 10px;font-size:.92em}}
+.msg{white-space:pre-wrap;border:1px dashed var(--lime);border-radius:14px;padding:12px 16px;background:rgba(0,0,0,.35);font:inherit;flex:0 1 auto;min-height:0;overflow:auto}
+@media (max-width:640px){.msg{font-size:14px;line-height:1.5;padding:10px 12px}}
+table.t{width:100%;border-collapse:collapse;font-size:.95em}table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}table.t th{color:var(--mut);font-weight:700}table.t td b{color:var(--lime)}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:110px 1fr 80px;gap:10px;align-items:center;font-weight:800}.bars i{display:block;height:26px;border-radius:8px}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+</style>
+<!--byl-done--></head>
+<body style="--n:6">
+<header><a href="zh.html" style="text-decoration:none;color:inherit"><b>每天 1% 的 <span>AI 複利</span></b></a><a class="cta" href="zh-map.html">免費課程</a></header>
+<nav class="route" id="route" aria-label="這一頁的六站">
+ <i class="fill"></i>
+ <button data-i="0"><b>1</b><span>先看形狀</span></button>
+ <button data-i="1"><b>2</b><span>五步驟</span></button>
+ <button data-i="2"><b>3</b><span>工具</span></button>
+ <button data-i="3"><b>4</b><span>實測</span></button>
+ <button data-i="4"><b>5</b><span>常問</span></button>
+ <button data-i="5"><b>6</b><span>下一步</span></button>
+</nav>
+<div class="top">
+ <div class="eye">常見問答 · PDF 轉簡報</div>
+ <h1>PDF 可以用 AI 轉成簡報嗎？先看頁面是橫的還是直的</h1>
+</div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>先講答案：</b>可以，但<mark>先看頁面形狀</mark>。<b>橫的 16:9 頁面</b>原本就是投影片：用免費的轉檔工具，<b>一頁變一張</b>，版面照搬。<b>直的、整頁文字</b>的是報告：轉檔只會變成一頁一張塞滿字的投影片，要把文字貼給 AI，請它<b>一張投影片一句話</b>，再逐一核對數字。我們實測一份 9 頁報告，<b>45 秒內變成 10 張</b>，其中 <b>1 張</b>改動了事實。</p></div>
+ <div class="go"><button data-go="1">五步驟＋提示詞<small>直接複製</small></button><button data-go="2">用哪個工具？<small>點一個</small></button><button data-go="3">我們的 9 頁實測<small>哪裡出錯</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>PDF 變簡報，5 步驟</h2><pre id="prompt">1. 看一頁就好：橫的（16:9）＝原本是投影片；
+   直的、整頁段落＝原本是報告。
+2. 是投影片？用 PDF 轉 PowerPoint 工具，一頁一張，完成。
+3. 是報告？把 PDF 的文字複製出來。
+4. 貼給 ChatGPT、Gemini 或 Claude，加上這段提示詞：
+
+「把這份 [N] 頁的 PDF 報告做成簡報大綱。
+規則：一張投影片只寫一句話；每個數字都保留出處和日期；
+最多 [10] 張；不要加報告裡沒有的事實。
+最後列出你改過、合併或刪掉的每一個數字。」
+
+5. 開始排版前，每一張都拿 PDF 對一次。</pre><button class="cta copy" id="copy">複製步驟和提示詞</button><p class="src">「看頁面形狀」是我們的經驗法則，不是標準。Adobe 寫到從 PowerPoint 匯出的 PDF 轉回 PowerPoint 效果最好（<a href="https://www.adobe.com/acrobat/online/convert-pdf.html">Adobe</a>，2026-12-21 查）。</p></section>
+<section class="pg" id="s-3"><h2>用哪個工具？點一個</h2><div class="split"><div class="pick" data-group="tool"><button>免費線上轉檔</button><button>聊天型 AI 做大綱</button><button>PowerPoint 的 Copilot</button><button>Gemini 或 Acrobat 的 AI</button></div><div>
+<div class="card"><h3>免費線上轉檔</h3><dl><dt>適合</dt><dd>原本是投影片的 PDF</dd><dt>做什麼</dt><dd>一頁變<mark>一張投影片</mark>，版面照搬</dd><dt>費用</dt><dd>Adobe 線上工具：免費帳號可有限度使用</dd><dt>注意</dt><dd>它不會濃縮。20 頁的報告會變 20 張塞滿字的投影片</dd></dl></div><div class="card"><h3>聊天型 AI 做大綱</h3><dl><dt>適合</dt><dd>報告、論文、手冊</dd><dt>做什麼</dt><dd>把文字切成<mark>一張一句話</mark></dd><dt>費用</dt><dd>ChatGPT、Gemini、Claude 都有免費方案，有使用量限制</dd><dt>注意</dt><dd>它可能改寫事實，要它列出改了什麼</dd></dl></div><div class="card"><h3>PowerPoint 的 Copilot</h3><dl><dt>適合</dt><dd>公司已經有付費授權</dd><dt>做什麼</dt><dd>用存在 OneDrive 或 SharePoint 的檔案做出簡報</dd><dt>費用</dt><dd>用 PDF 要 <mark>Microsoft 365 Copilot（工作）</mark>；個人 Copilot Pro 只吃 Word 檔</dd><dt>注意</dt><dd>只有 Copilot Pro 的話，先把 PDF 轉成 Word</dd></dl></div><div class="card"><h3>Gemini 或 Acrobat 的 AI</h3><dl><dt>適合</dt><dd>要一份看起來完整的初稿</dd><dt>做什麼</dt><dd>Gemini 網頁版能做出簡報、開到 Google 簡報或下載 PPTX；Acrobat 的「產生簡報」可匯出 PPT</dd><dt>費用</dt><dd>Acrobat 的 AI 在付費方案；Gemini 看你的方案</dd><dt>注意</dt><dd>一樣要逐一核對數字</dd></dl></div>
+</div></div><p class="src">來源（2026-12-21 查）：<a href="https://www.adobe.com/acrobat/online/pdf-to-ppt.html">Adobe PDF 轉 PPT</a>；<a href="https://support.microsoft.com/powerpoint/frequently-asked-questions-about-copilot-in-powerpoint">微軟 PowerPoint Copilot 常見問題</a>；<a href="https://workspaceupdates.googleblog.com/2026/10/create-preview-and-edit-files-directly-in-the-Gemini-app.html">Google Workspace 更新，2026-10-29</a>；<a href="https://helpx.adobe.com/acrobat/web/create-pdfs/create-presentations/generate-presentation-faq.html">Adobe 產生簡報常見問題</a>。各家方案常改，以官方頁為準。</p></section>
+<section class="pg" id="s-4"><h2>實測：同一份 9 頁報告，兩種做法</h2><div class="bars"><div><span>轉檔</span><i style="background:#ff3d8b;width:90%"></i><span>9 張</span></div><div><span>AI 大綱</span><i style="background:#c6ff3d;width:100%"></i><span>10 張</span></div><div><span>改動事實</span><i style="background:#36e2ff;width:10%"></i><span>1/10</span></div></div><table class="t"><tr><th>我們做了什麼</th><th>結果</th></tr><tr><td>報告：我們自己的 3 篇英文文章，共 2,638 個英文字，印成 9 頁 A4 PDF</td><td>9 頁直式文字</td></tr><tr><td>轉檔工具是一頁一張</td><td>9 張塞滿段落的投影片</td></tr><tr><td>文字貼給 ChatGPT，用上面的提示詞</td><td><b>10 張一句話的投影片，45 秒內完成</b></td></tr><tr><td>每一張都拿 PDF 核對</td><td><b>1 張把「縮小照片尺寸」寫成「壓縮照片」</b></td></tr></table><p class="src">2026-12-21 測一次（ChatGPT 暫存對話；22 秒時還沒好，45 秒時已完成）。只測一次，不是評比：你的 PDF、AI 和方案都會不一樣。重點在第 5 步：AI 很快、大部分正確，但錯的那一句改變了投影片的說法。</p></section>
+<section class="pg" id="s-5"><h2>大家常問</h2><div class="split"><div class="pick" data-group="faq"><button>PDF 可以用 AI 轉成 PPT 嗎？</button><button>有免費的 PDF 轉 PPT 工具嗎？</button><button>PowerPoint 的 Copilot 可以用 PDF 做簡報嗎？</button><button>PDF 轉成 PPT 之後版面很亂怎麼辦？</button></div><div><div class="card"><h3>PDF 可以用 AI 轉成 PPT 嗎？</h3><p>可以。PDF 頁面如果是橫的投影片，用 Adobe Acrobat 線上的 PDF 轉 PPT 之類的轉檔工具，一頁就變一張投影片。如果是整頁文字的報告，把文字貼給 ChatGPT、Gemini 或 Claude，請它一張投影片只寫一句話，再拿 PDF 逐一核對數字（2026-12-21 查）。</p></div><div class="card"><h3>有免費的 PDF 轉 PPT 工具嗎？</h3><p>Adobe 線上的 PDF 轉 PPT 用免費帳號可以有限度使用；它只照搬版面，不會幫你濃縮。把報告濃縮成投影片要靠聊天型 AI，免費方案有使用量限制。用之前先看各家的方案頁（2026-12-21 查）。</p></div><div class="card"><h3>PowerPoint 的 Copilot 可以用 PDF 做簡報嗎？</h3><p>要公司版授權才行。微軟的常見問題寫到，Copilot 在 PowerPoint 可以用 Word 檔建立簡報；有 Microsoft 365 Copilot（工作）授權才能選 PDF，個人的 Copilot Pro 只支援單一 Word 檔（2026-12-21 查）。</p></div><div class="card"><h3>PDF 轉成 PPT 之後版面很亂怎麼辦？</h3><p>通常是因為那份 PDF 本來就不是投影片。Adobe 也寫到，從 PowerPoint 匯出的 PDF 轉回來效果最好，掃描檔和自訂版面要再手動整理。如果是報告，與其轉檔，不如先請 AI 做大綱，再重新做投影片。</p></div></div></div></section>
+<section class="pg" id="s-6">
+ <h2>結論：先看形狀，最後對數字</h2>
+ <div class="answer bridge" style="flex:none;font-size:1.05em"><p><b>記住一件事：</b>轉檔工具照搬頁面，AI 幫你濃縮，但兩個都不會替你核對數字。免費的<a href="zh-map.html">第 2.2 課「同一份大綱，做成 PPT 和網頁」</a>，接著把這裡得到的大綱做成兩種版本。<b>想直接交給人做：</b>簡報代做約行情的 3 成（約每頁 60–300 元，一般約 120 元）、購買後真人訊息客服、線上教學（價格面議）。加 LINE 詢問，真人回覆，報價前不收費。</p></div>
+ <div class="row"><a class="cta" href="zh-map.html">打開免費課程</a><a class="line" href="https://line.me/R/ti/p/@693mrvku" target="_blank" rel="noopener"><b>LINE</b>加 LINE 詢問</a></div>
+ <p class="src">想照書做：<a href="https://portaly.cc/aicompound1/product/GRd6yRDSlyIHxmXK9Ncg" target="_blank" rel="noopener">電子書 NT$60（含兩個網頁模板＋一條龍技能）</a>，國外讀者可用 <a href="https://payhip.com/b/1zuRf" target="_blank" rel="noopener">Payhip US$2</a>。有問題可<a href="https://line.me/R/ti/p/@693mrvku" target="_blank" rel="noopener">傳 LINE 問我們</a>。</p>
+</section>
+</main>
+<footer><span class="f">每天 1% 的 AI 複利 · 發布 2026-12-21・負責人：<a href="/author-zh.html" rel="author" style="color:inherit;text-decoration:underline">張原賓</a></span><span class="nav"><button id="prev">上一站</button><button id="next">下一站</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='已複製'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-zh',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

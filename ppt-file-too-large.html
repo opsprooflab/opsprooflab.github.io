@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://opsprooflab.github.io/ppt-file-too-large.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "PPT 檔案太大怎麼辦？先找出最重的檔案再壓縮", "inLanguage": "zh-Hant-TW", "datePublished": "2026-12-19", "step": [{"@type": "HowToStep", "name": "複製一份，副檔名改成 .zip", "text": "只動複製的那份。把 .pptx 改成 .zip 再打開，不要在壓縮包裡改東西。"}, {"@type": "HowToStep", "name": "打開 ppt/media 依大小排序", "text": "打開 ppt 資料夾裡的 media，依大小排序；有 ppt/fonts 也一起看。"}, {"@type": "HowToStep", "name": "回 PowerPoint 處理最重的", "text": "照片用壓縮圖片（150 ppi、刪除裁剪區域）；影片用檔案 → 資訊 → 壓縮媒體（720p）；字型只內嵌用到的字元。"}, {"@type": "HowToStep", "name": "另存新檔比大小", "text": "另存成新檔名，比較前後大小。只是要寄信、又超過 25 MB，就改給網址。"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo","author":{"@type": "Person", "name": "張原賓", "alternateName": "Bin Chang", "url": "https://opsprooflab.github.io/author-zh.html"}, "name": "PPT 檔案太大怎麼辦？先找出最重的檔案再壓縮", "inLanguage": "zh-Hant-TW", "datePublished": "2026-12-19", "step": [{"@type": "HowToStep", "name": "複製一份，副檔名改成 .zip", "text": "只動複製的那份。把 .pptx 改成 .zip 再打開，不要在壓縮包裡改東西。"}, {"@type": "HowToStep", "name": "打開 ppt/media 依大小排序", "text": "打開 ppt 資料夾裡的 media，依大小排序；有 ppt/fonts 也一起看。"}, {"@type": "HowToStep", "name": "回 PowerPoint 處理最重的", "text": "照片用壓縮圖片（150 ppi、刪除裁剪區域）；影片用檔案 → 資訊 → 壓縮媒體（720p）；字型只內嵌用到的字元。"}, {"@type": "HowToStep", "name": "另存新檔比大小", "text": "另存成新檔名，比較前後大小。只是要寄信、又超過 25 MB，就改給網址。"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hant-TW", "mainEntity": [{"@type": "Question", "name": "PPT 檔案太大的原因是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "通常是裡面少數幾個檔案：原尺寸的手機照片、存成 PNG 的截圖，或嵌入的影片。PPTX 其實是一個壓縮包，Microsoft 說明頁寫明圖片、聲音和影片都放在 ppt/media 資料夾。把簡報複製一份、副檔名改成 .zip，打開這個資料夾依大小排序，就知道是誰最重。"}}, {"@type": "Question", "name": "PPT 怎麼壓縮又不失真？", "acceptedAnswer": {"@type": "Answer", "text": "把圖片縮到投影片實際顯示的大小就好，不用再小。16:9 投影片寬約 13.33 吋，150 ppi 約 2,000 像素寬，手機照片卻有 4,032 像素。Microsoft 建議預設解析度設 150 ppi 以下；要印出來或用大螢幕播放就留 220 ppi。原始照片另外存一份（2026-12-19 查閱）。"}}, {"@type": "Question", "name": "網頁版 PowerPoint 可以壓縮檔案嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不行。Microsoft 說明頁寫明網頁版 PowerPoint 目前不能縮小簡報檔案，要用電腦版 PowerPoint 的「檔案」→「壓縮圖片」（2026-12-19 查閱）。"}}, {"@type": "Question", "name": "PPT 太大寄不出去怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "Gmail 一封信的附件合計上限是 25 MB，超過會自動改成 Google 雲端硬碟連結（Google 說明，2026-12-19 查閱）。如果對方只是要看，與其硬壓檔案，不如直接給一個網址。"}}]}</script>
 <style>
 /* VOICE: 老實、直接，像同事回答問題。
@@ -105,12 +105,12 @@ table.t{width:100%;border-collapse:collapse;font-size:.95em}table.t th,table.t t
 .bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:110px 1fr 80px;gap:10px;align-items:center;font-weight:800}.bars i{display:block;height:26px;border-radius:8px}
 code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
 </style>
-</head>
+<!--byl-done--></head>
 <body style="--n:6">
 <header><a href="zh.html" style="text-decoration:none;color:inherit"><b>每天 1% 的 <span>AI 複利</span></b></a><a class="cta" href="zh-map.html">免費課程</a></header>
 <nav class="route" id="route" aria-label="這一頁的六站">
  <i class="fill"></i>
- <button data-i="0"><b>1</b><span>答案</span></button>
+ <button data-i="0"><b>1</b><span>少數幾個檔</span></button>
  <button data-i="1"><b>2</b><span>找出來</span></button>
  <button data-i="2"><b>3</b><span>壓下去</span></button>
  <button data-i="3"><b>4</b><span>實測</span></button>
@@ -170,12 +170,12 @@ code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
 </section>
 <section class="pg" id="s-6">
  <h2>只是要給人看？給網址就好</h2>
- <div class="answer bridge" style="flex:none;font-size:1.05em"><p>網址沒有附件大小的問題。如果對方只是要看，把簡報做成一個網頁、傳網址就好，改了一頁同一個網址就更新。<a href="zh-map.html">第 5.4 課「分享網址」</a>教你怎麼傳，前一課 5.3 帶你把網頁放上網。</p></div>
+ <div class="answer bridge" style="flex:none;font-size:1.05em"><p><b>記住一件事：</b>簡報太大，通常是少數幾個檔案太重。先到 ppt/media 找出最重的，再只壓那幾個。 網址沒有附件大小的問題。如果對方只是要看，把簡報做成一個網頁、傳網址就好，改了一頁同一個網址就更新。<a href="zh-map.html">第 5.4 課「分享網址」</a>教你怎麼傳，前一課 5.3 帶你把網頁放上網。</p></div>
  <div class="row"><a class="cta" href="zh-map.html">打開免費課程</a><a class="line" href="https://line.me/R/ti/p/@693mrvku" target="_blank" rel="noopener"><b>LINE</b>有問題問我們</a></div>
  <p class="src">想照書做：<a href="https://portaly.cc/aicompound1/product/GRd6yRDSlyIHxmXK9Ncg" target="_blank" rel="noopener">電子書 NT$60（含兩個網頁模板＋一條龍技能）</a>，國外讀者可用 <a href="https://payhip.com/b/1zuRf" target="_blank" rel="noopener">Payhip US$2</a>。有問題可<a href="https://line.me/R/ti/p/@693mrvku" target="_blank" rel="noopener">傳 LINE 問我們</a>。</p>
 </section>
 </main>
-<footer><span class="f">每天 1% 的 AI 複利 · 更新 2026-12-19</span><span class="nav"><button id="prev">上一站</button><button id="next">下一站</button></span></footer>
+<footer><span class="f">每天 1% 的 AI 複利 · 發布 2026-12-19・負責人：<a href="/author-zh.html" rel="author" style="color:inherit;text-decoration:underline">張原賓</a></span><span class="nav"><button id="prev">上一站</button><button id="next">下一站</button></span></footer>
 <script>
 (function(){
  var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;

@@ -27,8 +27,10 @@ A small Taiwan team with 10+ years of factory process improvement across Asia.
 - [How to write a prompt for AI slides](https://opsprooflab.github.io/how-to-write-a-prompt-for-ai-slides.html): 5 steps, a prompt to copy, and vague lines next to clear ones
 - [How to use the Morph transition in PowerPoint](https://opsprooflab.github.io/how-to-use-morph-transition-in-powerpoint.html): 5 steps, which versions have Morph, and why it can be missing or only fade
 - [What to prepare before hiring a presentation designer](https://opsprooflab.github.io/what-to-prepare-before-hiring-a-presentation-designer.html): 6 things to have ready, a brief to copy, and what missing pieces cost
-- [ChatGPT vs Gemini vs Claude for slides: which one is free?](https://opsprooflab.github.io/chatgpt-vs-gemini-vs-claude-for-slides.html): pick the free AI by where the deck ends up, what is free vs paid, and one prompt for all three
+- [ChatGPT vs Gemini vs Claude for slides: which one is free?](https://opsprooflab.github.io/chatgpt-vs-gemini-vs-claude-for-slides.html): pick the free AI by where the deck ends up, what is free vs paid, one prompt for all three, and a 13-run test of whether AI warns you about a wrong total
 - [How to reduce PowerPoint file size: find the heavy file first](https://opsprooflab.github.io/reduce-powerpoint-file-size.html): rename a copy to .zip, sort ppt/media by size, fix photos, video and fonts in PowerPoint, and our 18.1 MB to 3.1 MB test
+- [How long does it take to design a presentation?](https://opsprooflab.github.io/how-long-does-it-take-to-design-a-presentation.html): 1 to 3 hours per slide, divide by about 6 focused hours a day, add each revision round; a 20-slide worked example and a checklist to copy
+- [Can AI turn a PDF into a presentation?](https://opsprooflab.github.io/pdf-to-powerpoint-with-ai.html): check the page shape first; wide pages go to a converter (1 page = 1 slide), tall text pages go to an AI outline with one sentence per slide; a prompt to copy and our 9-page test
 
 ## Policies
 - [Terms, privacy and refunds](https://opsprooflab.github.io/terms.html)
