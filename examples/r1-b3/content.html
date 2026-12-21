@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just say the address — TRIONE 3/15 demo (content page)</title><meta name="description" content="Sample two-page deck: Every cell has an address. Say “fix 2-3”. No screenshots.">
+<link rel="canonical" href="https://opsprooflab.github.io/examples/r1-b3/content.html">
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;flex-direction:column}
+a{color:inherit}.logo{display:flex;align-items:center;gap:6px;font-weight:900;text-decoration:none;font-size:15px}.logo span{color:#22c55e}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#020617;border-bottom:1px solid #1e293b;flex:none}
+header .tg{margin-left:auto;font-weight:800;font-size:13px;color:#fbbf24;white-space:nowrap}.sample{position:fixed;right:8px;bottom:6px;font:700 11px system-ui;letter-spacing:.12em;color:#94a3b8;background:#1e293b;padding:3px 8px;border-radius:99px;z-index:9;text-transform:uppercase}
+
+#map{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px;background:#020617;border-bottom:2px solid #1e293b}
+.ch{display:flex;flex-direction:column;gap:4px;min-width:0}.ch h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;gap:4px}.c{flex:1;min-width:0;text-align:center;font:800 13px system-ui;padding:7px 0;border-radius:8px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:2px solid transparent;white-space:nowrap}
+@media (max-width:560px) and (orientation:portrait){#map{grid-template-columns:repeat(2,1fr)}}
+.c.seen{background:#14532d;color:#bbf7d0}.c.on{background:#fbbf24;color:#111;border-color:#fde68a;box-shadow:0 0 0 3px rgba(251,191,36,.35)}
+#here{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:13px;color:#94a3b8;background:#0b1224}#here b{color:#fbbf24}#here .pg{margin-left:auto}
+main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:2vh 6vw;position:relative}
+.ad{font:900 clamp(14px,2.4vh,20px) system-ui;color:#fbbf24;letter-spacing:.06em}
+main h1{font-size:clamp(22px,5.2vh,52px);line-height:1.1;margin:.6vh 0 .4vh}main h2{font-size:clamp(15px,2.8vh,26px);color:#94a3b8;font-weight:600}
+.big{font-size:clamp(40px,13vh,140px);font-weight:900;color:#22c55e;line-height:1;margin:2.4vh 0 .6vh}.note{font-size:clamp(11px,1.8vh,15px);color:#64748b;text-transform:uppercase;letter-spacing:.1em}
+ul{list-style:none;margin-top:2.2vh;display:flex;flex-wrap:wrap;gap:1.2vh 10px}li{font-size:clamp(14px,2.6vh,22px);background:#1e293b;border-radius:10px;padding:1vh 14px}
+#nav{flex:none;display:flex;gap:8px;padding:8px 10px 26px;align-items:center}#nav button{flex:1;font:800 15px system-ui;padding:10px;border-radius:10px;border:0;background:#1e293b;color:#e2e8f0;cursor:pointer}
+#hint{font-size:12px;color:#94a3b8;flex:2;text-align:center}
+#cp{position:absolute;right:6vw;top:2vh;font:800 13px system-ui;padding:8px 12px;border-radius:10px;border:2px solid #fbbf24;background:transparent;color:#fbbf24;cursor:pointer}
+#chat{position:absolute;right:6vw;bottom:2vh;max-width:min(320px,60vw);background:#1e3a8a;color:#dbeafe;border-radius:14px 14px 2px 14px;padding:8px 12px;font-size:clamp(12px,2vh,16px)}
+#ori{position:absolute;right:6vw;top:2vh;font:800 12px system-ui;color:#22c55e;border:2px solid #22c55e;border-radius:99px;padding:4px 10px}
+@media (orientation:landscape) and (max-height:500px){#map{grid-template-columns:repeat(4,1fr);padding:5px 10px}.c{padding:4px 0;font-size:12px}.ch h3{display:none}#here{padding:3px 12px}main{flex-direction:row;align-items:center;gap:5vw;padding:1vh 6vw}.big{margin:0}ul{margin-top:1vh}#nav{padding:4px 10px 20px}#nav button{padding:6px}}
+</style></head><body>
+<header><a class="logo" href="/" aria-label="OpsProof home"><svg width="22" height="22" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="5"/><path d="M12 21l6 6 11-13" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></a><a href="./" style="font-size:13px;color:#94a3b8">← Home</a><span class="tg">3/15 · TRIONE</span></header>
+<nav id="map" aria-label="Syllabus"></nav><div id="here"></div>
+<main id="m"></main>
+<div id="nav"><button id="pv" aria-label="Previous cell">←</button><span id="hint">Every cell has an address. Say “fix 2-3”. No screenshots.</span><button id="nx" aria-label="Next cell">→</button></div>
+<div class="sample">sample</div>
+<script>
+const CH=[["Why", [["The problem", "Stamp cards get lost", "9 of 10", "sample: cards never redeemed", ["Regulars forget the card", "No idea who comes back"]], ["Who it's for", "Weekday regulars", "2\u00d7", "sample: visits per week", ["Office crowd, 8\u201310 am", "Students, 3\u20135 pm"]], ["Goal", "More repeat visits", "+15%", "sample target in 90 days", ["One app, one QR code", "No new hardware"]]]], ["Plan", [["How it works", "Scan \u00b7 Earn \u00b7 Redeem", "3 taps", "sample flow", ["Scan QR at the counter", "10th coffee is free"]], ["Timeline", "4 weeks to pilot", "4 wk", "sample schedule", ["Wk 1\u20132 build", "Wk 3 staff test \u00b7 Wk 4 launch"]], ["Team", "Who does what", "3", "sample owners", ["Ana: app", "Ben: counter \u00b7 Cy: posters"]]]], ["Numbers", [["Cost", "Free tools first", "$0", "sample: hosting + forms", ["Free static host", "Free sheet as backend"]], ["Target", "What we watch", "3", "sample numbers", ["Sign-ups", "Repeat visits \u00b7 Free coffees"]], ["Risks", "What could go wrong", "2", "sample risks", ["Staff forget to scan", "Phones with no data"]]]], ["Next", [["Pilot store", "Start with one shop", "1", "sample: Main St.", ["Two weeks", "Then decide"]], ["Decision", "What we need today", "Yes / No", "sample", ["Approve the pilot", "Name one owner"]], ["Q&A", "Questions", "?", "sample", ["Say the address, e.g. 2-3", "We fix that cell"]]]]],F='addr';
+const L=[];CH.forEach((c,i)=>c[1].forEach((x,j)=>L.push([i+1,j+1,x,c[0]])));
+const seen=new Set(JSON.parse((()=>{try{return localStorage.getItem('tr-seen-3')||'[]'}catch(e){return'[]'}})()));
+const map=document.getElementById('map');
+map.innerHTML=CH.map((c,i)=>`<div class="ch"><h3>${i+1} ${c[0]}</h3><div class="row">${c[1].map((x,j)=>`<a class="c" id="k${i+1}_${j+1}" href="#${i+1}-${j+1}" title="${x[0]}">${i+1}-${j+1}</a>`).join('')}</div></div>`).join('');
+function idx(){const m=location.hash.match(/^#(\d)-(\d)$/);if(!m)return 0;const k=L.findIndex(x=>x[0]==m[1]&&x[1]==m[2]);return k<0?0:k}
+function show(){const k=idx(),[a,b,x,cn]=L[k],ad=a+'-'+b;seen.add(ad);try{localStorage.setItem('tr-seen-3',JSON.stringify([...seen]))}catch(e){}
+ document.querySelectorAll('.c').forEach(e=>{const t=e.textContent;e.className='c'+(t===ad?' on':seen.has(t)?' seen':'')});
+ document.getElementById('here').innerHTML=`You are here: <b>${ad}</b> · Chapter ${a} ${cn} <span class="pg">${k+1} of ${L.length}</span>`;
+ let ex='';
+ if(F==='addr')ex=`<button id="cp">Copy link to ${ad}</button><div id="chat">“Fix <b>${ad}</b>: change the title.” Done.</div>`;
+ if(F==='lost')ex=`<div id="ori"></div>`;
+ document.getElementById('m').innerHTML=`<div><div class="ad">${ad}</div><h1>${x[0]}</h1><h2>${x[1]}</h2></div><div><div class="big">${x[2]}</div><div class="note">${x[3]}</div><ul>${x[4].map(p=>`<li>${p}</li>`).join('')}</ul></div>`+ex;
+ document.title=ad+' '+x[0]+' — TRIONE 3/15 demo';
+ const cp=document.getElementById('cp');if(cp)cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href);cp.textContent='Copied: '+ad};
+ ori()}
+function ori(){const o=document.getElementById('ori');if(o)o.textContent=(innerWidth>innerHeight?'Landscape':'Portrait')+' · fits, no scroll'}
+function go(d){const k=(idx()+d+L.length)%L.length;location.hash=L[k][0]+'-'+L[k][1]}
+document.getElementById('pv').onclick=()=>go(-1);document.getElementById('nx').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let sx=null;addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(dx<0?1:-1);sx=null});
+addEventListener('hashchange',show);addEventListener('resize',ori);show();
+</script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body></html>
