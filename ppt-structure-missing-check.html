@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簡報架構怎麼檢查有沒有漏？先排成格子，空的那格亮紅燈（2026）</title>
+<meta name="description" content="不要一頁一頁翻投影片，先檢查大綱。把大綱排成格子（例如 4 章 × 3 點＝12 格），每格有編號（2-3）和狀態（空白／草稿／完成），空白的標紅色，沒有紅格才上台。附檢查清單、AI 提示詞與範例頁。">
+<link rel="canonical" href="https://opsprooflab.github.io/ppt-structure-missing-check.html">
+<meta property="og:title" content="簡報架構怎麼檢查有沒有漏？先排成格子，空的那格亮紅燈">
+<meta property="og:description" content="先查大綱，不是翻投影片：空白的格子亮紅燈。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://opsprooflab.github.io/ppt-structure-missing-check.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "inLanguage": "zh-Hant-TW", "author": {"@type": "Person", "name": "張原賓", "alternateName": "Bin Chang", "url": "https://opsprooflab.github.io/author-zh.html"}, "name": "怎麼檢查簡報架構有沒有漏掉一段", "description": "把大綱排成格子、每格標狀態，沒有紅格才上台。", "datePublished": "2026-12-22", "step": [{"@type": "HowToStep", "name": "列出章", "text": "寫 3–5 章，例如為什麼、怎麼做、數字、下一步。"}, {"@type": "HowToStep", "name": "每章切成格子", "text": "每章 2–4 點，每點一個編號，例如 2-3（第 2 章第 3 點）。"}, {"@type": "HowToStep", "name": "每格標狀態", "text": "空白、草稿、完成，加一位負責人；空白的標紅色。"}, {"@type": "HowToStep", "name": "請 AI 對照", "text": "把格子清單和投影片文字貼給 AI，逐格回答有講到、講一半、沒講到。"}, {"@type": "HowToStep", "name": "沒有紅格才上台", "text": "紅格補上或刻意刪掉，再做字型、數字、時間、場地的檢查。"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hant-TW", "mainEntity": [{"@type": "Question", "name": "簡報架構怎麼檢查有沒有漏掉？", "acceptedAnswer": {"@type": "Answer", "text": "先檢查大綱，不是翻投影片。把大綱排成格子，例如 4 章 × 3 點＝12 格，每格有編號（像 2-3）和狀態：空白、草稿、完成，空白的標紅色。再把大綱和投影片文字一起貼給 AI，請它逐格回答「有講到／講一半／沒講到」和第幾頁。沒有紅格才上台。"}}, {"@type": "Question", "name": "簡報檢查清單要包含什麼？", "acceptedAnswer": {"@type": "Answer", "text": "分三層：內容（大綱每一格都有內容、有負責人）、投影片（一頁一件事、數字有來源和日期、字看得清楚）、上台（時間、場地、檔案或連結先試過）。多數清單只檢查後兩層，最貴的錯是整段沒做，所以先查第一層。"}}, {"@type": "Question", "name": "AI 可以幫我檢查簡報漏了什麼嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以，但要先給它大綱。只給投影片，AI 只能評論有的東西，看不出少了什麼。把格子清單和投影片文字一起貼給 ChatGPT、Gemini 或 Claude，請它逐格回答；它有時會把「暗示到」當成「有講到」，回來再自己對一次。"}}, {"@type": "Question", "name": "簡報架構怎麼排比較好？", "acceptedAnswer": {"@type": "Answer", "text": "哪一種架構都可以，重點是先寫下來再做投影片，例如「為什麼、怎麼做、數字、下一步」各 3 點。先定章，再一頁講一件事，每一點都編號，大家就能說「改 2-3」，不用說「圖表後面那一頁」。"}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 'Noto Sans TC',Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:8.333%;right:8.333%;top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:8.333%;top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 16.667%);transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+.line{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;background:#06C755;color:#fff;font-weight:900;text-decoration:none}.line b{background:#fff;color:#06C755;border-radius:4px;padding:0 4px;font:800 11px Inter,sans-serif}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.svc div{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;line-height:1.45}.svc b{display:block}
+@media (max-width:640px){.svc{grid-template-columns:1fr;gap:6px}.svc div{padding:6px 10px;font-size:.92em}}
+.msg{white-space:pre-wrap;border:1px dashed var(--lime);border-radius:14px;padding:12px 16px;background:rgba(0,0,0,.35);font:inherit;flex:0 1 auto;min-height:0;overflow:auto}
+@media (max-width:640px){.msg{font-size:14px;line-height:1.5;padding:10px 12px}}
+table.t{width:100%;border-collapse:collapse;font-size:.95em}table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}table.t th{color:var(--mut);font-weight:700}table.t td b{color:var(--lime)}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:110px 1fr 80px;gap:10px;align-items:center;font-weight:800}.bars i{display:block;height:26px;border-radius:8px}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+</style>
+<!--byl-done--></head>
+<body style="--n:6">
+<header><a href="zh.html" style="text-decoration:none;color:inherit"><b>每天 1% 的 <span>AI 複利</span></b></a><a class="cta" href="zh-map.html">免費課程</a></header>
+<nav class="route" id="route" aria-label="這一頁的六站"><i class="fill"></i><button data-i="0"><b>1</b><span>答案</span></button><button data-i="1"><b>2</b><span>清單</span></button><button data-i="2"><b>3</b><span>比較</span></button><button data-i="3"><b>4</b><span>範例</span></button><button data-i="4"><b>5</b><span>問答</span></button><button data-i="5"><b>6</b><span>下一步</span></button></nav>
+<div class="top"><div class="eye">簡報架構 · 檢查清單 · 大綱</div><h1>簡報架構怎麼檢查有沒有漏？先排成格子，空的那格亮紅燈</h1></div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>直接回答：</b><mark>先檢查大綱，不是翻投影片</mark>。把大綱排成格子，例如 <b>4 章 × 3 點＝12 格</b>，每格有編號（像 <b>2-3</b>）和狀態：空白、草稿、完成，空白的標<b style="color:#ff3d8b">紅色</b>。沒有紅格才上台。40 頁的簡報少了一章，會躲在第 31 頁；12 格的地圖，一個畫面就看得到。</p></div>
+ <div class="go"><button data-go="1">5 步驟＋AI 提示詞<small>直接複製</small></button><button data-go="2">簡報、大綱、格子比一比<small>點一個</small></button><button data-go="3">看紅色的格子<small>範例頁</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>檢查清單：先查大綱，再查投影片</h2><pre id="prompt">1. 寫 3–5 章（為什麼、怎麼做、數字、下一步）。
+2. 每章 2–4 格，每格一個編號：1-1、1-2、2-1……
+3. 每格標：空白／草稿／完成＋一位負責人。
+4. 把格子清單和投影片文字貼給 AI：
+
+「這是我的簡報大綱，每格一行（編號：一句話）。
+這是投影片的文字，前面有頁碼。
+請逐格回答：有講到／講一半／沒講到，並寫第幾頁。
+不要自己補內容。最後列出對不到任何一格的投影片。」
+
+5. 沒講到的格子：補上，或刻意刪掉。沒有紅格才上台。
+   再檢查字型、數字來源、時間、場地。</pre><button class="cta copy" id="copy">複製清單和提示詞</button><p class="src">這是我們的做法，不是標準。沒有紅格只代表「計畫要講的都有講到」，不代表講得好，也不代表計畫本身沒漏：不需要的格子就標「刪掉」，不要硬塞內容；投影片和上台的檢查照樣要做。AI 只有在你給它「應該有什麼」時才看得出少了什麼，而且有時會把暗示到的當成有講到，回來要自己對一次。</p></section>
+<section class="pg" id="s-3"><h2>少了一段，會躲在哪裡？點一個</h2><div class="split"><div class="pick" data-group="cmp"><button>一份很長的投影片</button><button>一份大綱文件</button><button>一張格子地圖（兩頁版）</button></div><div>
+<div class="card"><h3>一份很長的投影片</h3><dl><dt>看到的</dt><dd>一次一頁</dd><dt>少一段時</dt><dd>藏在頁和頁中間，翻頁的人不會去數章</dd><dt>誰發現</dt><dd>通常是台下的人，在你講的時候</dd></dl></div>
+<div class="card"><h3>一份大綱文件</h3><dl><dt>看到的</dt><dd>標題清單，常常超過一個畫面</dd><dt>少一段時</dt><dd>要有人拿它和投影片對照才看得出來</dd><dt>誰發現</dt><dd>做對照的那個人</dd></dl></div>
+<div class="card"><h3>一張格子地圖（兩頁版）</h3><dl><dt>看到的</dt><dd>所有格子一次看完，課綱固定在最上面</dd><dt>少一段時</dt><dd><mark>空白的那格亮紅燈</mark></dd><dt>誰發現</dt><dd>任何打開這一頁的人</dd></dl></div>
+</div></div><p class="src">兩頁版＝首頁＋一個內容頁，課綱固定在最上面，每一格有自己的網址；免費課程教的就是這個，除了簡報，也可以拿來做培訓紀錄或標準作業。</p></section>
+<section class="pg" id="s-4"><h2>看一下：12 格範例，有 2 格是紅的</h2><div class="answer" style="flex:none"><p>一份範例「咖啡店集點 App 上線計畫」做成兩頁版。<b style="color:#ff3d8b">2-2 時程</b>和<b style="color:#ff3d8b">3-3 風險</b>沒有人填，地圖上就亮紅燈。內容都是自編範例（畫面是英文）。</p></div><div class="row"><a class="cta" href="/examples/r1-b4/">打開範例頁</a><a class="cta" href="/examples/r1-b4/content.html#2-2" style="background:#ff3d8b;color:#fff">直接看 2-2</a></div></section>
+<section class="pg" id="s-5"><h2>大家常問</h2><div class="split"><div class="pick" data-group="faq"><button>簡報架構怎麼檢查有沒有漏掉？</button><button>簡報檢查清單要包含什麼？</button><button>AI 可以幫我檢查簡報漏了什麼嗎？</button><button>簡報架構怎麼排比較好？</button></div><div><div class="card"><h3>簡報架構怎麼檢查有沒有漏掉？</h3><p>先檢查大綱，不是翻投影片。把大綱排成格子，例如 4 章 × 3 點＝12 格，每格有編號（像 2-3）和狀態：空白、草稿、完成，空白的標紅色。再把大綱和投影片文字一起貼給 AI，請它逐格回答「有講到／講一半／沒講到」和第幾頁。沒有紅格才上台。</p></div><div class="card"><h3>簡報檢查清單要包含什麼？</h3><p>分三層：內容（大綱每一格都有內容、有負責人）、投影片（一頁一件事、數字有來源和日期、字看得清楚）、上台（時間、場地、檔案或連結先試過）。多數清單只檢查後兩層，最貴的錯是整段沒做，所以先查第一層。</p></div><div class="card"><h3>AI 可以幫我檢查簡報漏了什麼嗎？</h3><p>可以，但要先給它大綱。只給投影片，AI 只能評論有的東西，看不出少了什麼。把格子清單和投影片文字一起貼給 ChatGPT、Gemini 或 Claude，請它逐格回答；它有時會把「暗示到」當成「有講到」，回來再自己對一次。</p></div><div class="card"><h3>簡報架構怎麼排比較好？</h3><p>哪一種架構都可以，重點是先寫下來再做投影片，例如「為什麼、怎麼做、數字、下一步」各 3 點。先定章，再一頁講一件事，每一點都編號，大家就能說「改 2-3」，不用說「圖表後面那一頁」。</p></div></div></div></section>
+<section class="pg" id="s-6">
+ <h2>結論：沒有紅格，再去排練</h2>
+ <div class="answer bridge" style="flex:none;font-size:1.05em"><p><b>記住一件事：</b>只看投影片的檢查清單，看不到「根本沒做的那一段」。免費的<a href="zh-map.html">第 3.1 課「主結構／次結構：每一點都編號」</a>，教你做出這份清單需要的編號地圖。<b>想直接交給人做：</b>簡報代做約行情的 3 成（約每頁 60–300 元，一般約 120 元）、購買後真人訊息客服、線上教學（價格面議）。加 LINE 詢問，真人回覆，報價前不收費。</p></div>
+ <div class="row"><a class="cta" href="zh-map.html">打開免費課程</a><a class="line" href="https://line.me/R/ti/p/@693mrvku" target="_blank" rel="noopener"><b>LINE</b>加 LINE 詢問</a></div>
+ <p class="src">想照書做：<a href="https://portaly.cc/aicompound1/product/GRd6yRDSlyIHxmXK9Ncg" target="_blank" rel="noopener">電子書 NT$60（含兩個網頁模板＋一條龍技能）</a>，國外讀者可用 <a href="https://payhip.com/b/1zuRf" target="_blank" rel="noopener">Payhip US$2</a>。有問題可<a href="https://line.me/R/ti/p/@693mrvku" target="_blank" rel="noopener">傳 LINE 問我們</a>。</p>
+</section>
+</main>
+<footer><span class="f">每天 1% 的 AI 複利 · 發布 2026-12-22・負責人：<a href="/author-zh.html" rel="author" style="color:inherit;text-decoration:underline">張原賓</a></span><span class="nav"><button id="prev">上一站</button><button id="next">下一站</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='已複製'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-zh',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>

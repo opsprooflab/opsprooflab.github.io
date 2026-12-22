@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentation checklist: how do you know no section is missing? (2026)</title>
+<meta name="description" content="Check the outline, not the slides. Write it as a map of cells (chapter × point, each with an address like 2-3 and a status), make empty cells red, and present only when nothing is red. A checklist and an AI prompt to copy, plus a sample demo.">
+<link rel="canonical" href="https://opsprooflab.github.io/presentation-checklist-missing-sections.html">
+<meta property="og:title" content="Presentation checklist: how do you know no section is missing?">
+<meta property="og:description" content="Check the outline, not the slides: empty cells go red.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://opsprooflab.github.io/presentation-checklist-missing-sections.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "author": {"@type": "Person", "name": "Bin Chang", "alternateName": "張原賓", "url": "https://opsprooflab.github.io/author.html"}, "name": "How to check that no section of a presentation is missing", "description": "Write the outline as a map of cells, mark each one, and present only when no cell is red.", "datePublished": "2026-12-22", "step": [{"@type": "HowToStep", "name": "List the chapters", "text": "Write 3 to 5 chapters, for example Why, Plan, Numbers, Next."}, {"@type": "HowToStep", "name": "Split each chapter into cells", "text": "Give each chapter 2 to 4 points and an address such as 2-3 (chapter 2, point 3)."}, {"@type": "HowToStep", "name": "Mark every cell", "text": "Status empty, draft or done, plus one owner. Empty cells are red."}, {"@type": "HowToStep", "name": "Compare the slides with the cells", "text": "Ask an AI to report covered, partly or missing for each cell, with slide numbers."}, {"@type": "HowToStep", "name": "Present only when nothing is red", "text": "Fill or cut every red cell. Then run the usual slide and delivery checks."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should a presentation checklist include?", "acceptedAnswer": {"@type": "Answer", "text": "Three layers: content (every section of the outline is filled and has an owner), slides (one idea per slide, numbers with a source and date, readable text), and delivery (time, room, file or link tested). Most checklists only cover the last two; the costly miss is a missing section, so check the outline first."}}, {"@type": "Question", "name": "How do I check if my presentation is complete?", "acceptedAnswer": {"@type": "Answer", "text": "Write the outline as a short list of cells, such as 4 chapters × 3 points, give each one an address like 2-3 and a status: empty, draft or done. Then compare the slides with that list. A presentation is complete when no cell is empty, not when it has enough slides."}}, {"@type": "Question", "name": "Can AI check my slides for missing sections?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you give it the outline. Paste the list of cells and the slide text into ChatGPT, Gemini or Claude and ask, for each cell, covered, partly or missing, with the slide number. Without an outline, an AI can only judge what is there, not what is absent. Check its answer against your slides."}}, {"@type": "Question", "name": "What is a good structure for a presentation?", "acceptedAnswer": {"@type": "Answer", "text": "Any structure works if it is written down before the slides: for example Why, Plan, Numbers, Next, with 3 points each. Fix the chapters first, keep one idea per slide, and give every point an address so people can say 'go to 2-3' instead of 'the slide after the chart'."}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:calc(50%/var(--n,5));top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 100%/var(--n,5));transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font:.82em/1.55 ui-monospace,Consolas,monospace;color:#e9ecf3}
+.copy{align-self:flex-start;flex:none}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+table.t{width:100%;border-collapse:collapse;font-size:.95em}table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}table.t th{color:var(--mut);font-weight:700}table.t td b{color:var(--lime)}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-weight:800}.bars i{display:block;height:26px;border-radius:8px}
+</style>
+<!--byl-done--></head>
+<body style="--n:6">
+<header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/course.html">Free course</a></header>
+<nav class="route" id="route" aria-label="The six stops on this page"><i class="fill"></i><button data-i="0"><b>1</b><span>Answer</span></button><button data-i="1"><b>2</b><span>Checklist</span></button><button data-i="2"><b>3</b><span>Compare</span></button><button data-i="3"><b>4</b><span>Demo</span></button><button data-i="4"><b>5</b><span>FAQ</span></button><button data-i="5"><b>6</b><span>Next</span></button></nav>
+<div class="top"><div class="eye">PRESENTATION · CHECKLIST · OUTLINE</div><h1>Presentation checklist: how do you know no section is missing?</h1></div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>Short answer:</b> <mark>check the outline, not the slides</mark>. Write the outline as a map of cells, for example <b>4 chapters × 3 points = 12 cells</b>, each with an address like <b>2-3</b> and a status: empty, draft or done. Make empty cells <b style="color:#ff3d8b">red</b>. Present only when nothing is red. In a 40-slide deck a missing chapter hides on slide 31; on a 12-cell map it shows on one screen.</p></div>
+ <div class="go"><button data-go="1">5 steps + AI prompt<small>copy it</small></button><button data-go="2">Deck vs outline vs map<small>tap one</small></button><button data-go="3">See the red cells<small>sample demo</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>The checklist: outline first, slides second</h2><pre id="prompt">1. Write 3 to 5 chapters (Why, Plan, Numbers, Next).
+2. Give each 2 to 4 cells with an address: 1-1, 1-2, 2-1 ...
+3. Mark each cell: EMPTY / DRAFT / DONE + one owner.
+4. Paste the cell list and your slide text into an AI:
+
+&quot;Here is my outline as cells (address: one line).
+Here is the text of my slides, with slide numbers.
+For every cell, answer COVERED, PARTLY or MISSING,
+and give the slide number. Do not invent content.
+Then list the slides that match no cell.&quot;
+
+5. Fill or cut every MISSING cell. Present when none is red.
+   Then check fonts, numbers with sources, timing, the room.</pre><button class="cta copy" id="copy">Copy the checklist and prompt</button><p class="src">This is our method, not a standard. No red cells proves every planned point is there, not that the talk is good or that the plan itself was complete: mark a cell CUT on purpose instead of padding it, and still run the slide and delivery checks. An AI can only report what is missing if you give it the list of what should be there, and it can call a point covered when it is only implied, so check its answer against your slides.</p></section>
+<section class="pg" id="s-3"><h2>Where can a missing section hide? Tap one</h2><div class="split"><div class="pick" data-group="cmp"><button>A long slide deck</button><button>An outline document</button><button>A map of cells (two pages)</button></div><div>
+<div class="card"><h3>A long slide deck</h3><dl><dt>You see</dt><dd>One slide at a time</dd><dt>A gap</dt><dd>Hides between slides; nobody counts chapters while clicking</dd><dt>Who notices</dt><dd>Usually the audience, during the talk</dd></dl></div>
+<div class="card"><h3>An outline document</h3><dl><dt>You see</dt><dd>Headings, often longer than a screen</dd><dt>A gap</dt><dd>Shows only if someone compares it with the slides</dd><dt>Who notices</dt><dd>Whoever does that comparison</dd></dl></div>
+<div class="card"><h3>A map of cells (two pages)</h3><dl><dt>You see</dt><dd>All cells at once, the map fixed on top</dd><dt>A gap</dt><dd><mark>An empty cell is red</mark></dd><dt>Who notices</dt><dd>Anyone who opens the page</dd></dl></div>
+</div></div><p class="src">The two-page layout (a home page plus one content page, map on top, every cell with its own address) is what our free course teaches. It works for decks and also for training records or SOPs.</p></section>
+<section class="pg" id="s-4"><h2>See it: a 12-cell sample with 2 red cells</h2><div class="answer" style="flex:none"><p>A sample café launch plan, rebuilt as two pages. Cells <b style="color:#ff3d8b">2-2 Timeline</b> and <b style="color:#ff3d8b">3-3 Risks</b> were never filled, so they glow red on the map. All content is sample data.</p></div><div class="row"><a class="cta" href="/examples/r1-b4/">Open the demo</a><a class="cta" href="/examples/r1-b4/content.html#2-2" style="background:#ff3d8b;color:#fff">Go straight to 2-2</a></div><p class="src">Part of a 15-video series on what this layout does; this is benefit 4 of 15, “Missing parts light up”.</p></section>
+<section class="pg" id="s-5"><h2>Questions people ask</h2><div class="split"><div class="pick" data-group="faq"><button>What should a presentation checklist include?</button><button>How do I check if my presentation is complete?</button><button>Can AI check my slides for missing sections?</button><button>What is a good structure for a presentation?</button></div><div><div class="card"><h3>What should a presentation checklist include?</h3><p>Three layers: content (every section of the outline is filled and has an owner), slides (one idea per slide, numbers with a source and date, readable text), and delivery (time, room, file or link tested). Most checklists only cover the last two; the costly miss is a missing section, so check the outline first.</p></div><div class="card"><h3>How do I check if my presentation is complete?</h3><p>Write the outline as a short list of cells, such as 4 chapters × 3 points, give each one an address like 2-3 and a status: empty, draft or done. Then compare the slides with that list. A presentation is complete when no cell is empty, not when it has enough slides.</p></div><div class="card"><h3>Can AI check my slides for missing sections?</h3><p>Yes, if you give it the outline. Paste the list of cells and the slide text into ChatGPT, Gemini or Claude and ask, for each cell, covered, partly or missing, with the slide number. Without an outline, an AI can only judge what is there, not what is absent. Check its answer against your slides.</p></div><div class="card"><h3>What is a good structure for a presentation?</h3><p>Any structure works if it is written down before the slides: for example Why, Plan, Numbers, Next, with 3 points each. Fix the chapters first, keep one idea per slide, and give every point an address so people can say &#x27;go to 2-3&#x27; instead of &#x27;the slide after the chart&#x27;.</p></div></div></div></section>
+<section class="pg" id="s-6"><h2>The takeaway: no red cells, then rehearse</h2><div class="answer bridge" style="flex:none"><p><b>Remember one thing:</b> a checklist that only looks at slides cannot see a section that was never made. Free lesson 3.1, <a href="/course.html">Main and sub-structure: number every point</a>, shows how to build the numbered map this checklist needs. <b>Rather hand it off?</b> We rebuild decks at about 3 in 10 of the usual market price (roughly US$5–30 a slide, often about US$12): <a href="/course.html#6">ask for a quote</a>, a real person replies; no charge before a quote.</p></div><div class="row"><a class="cta" href="/course.html">Start lesson 1</a><a class="cta" href="/course.html#6" style="background:#ff3d8b;color:#fff">Ask for a quote</a></div><p class="src">Prefer it as a book? <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">eBook, US$2, with two web page templates and the concept-to-launch skill</a>.</p></section>
+</main>
+<footer><span class="f"><a href="/">AI Replaces PPT</a> · <a href="/course.html">The course</a> · Published 2026-12-22 · Editor: <a href="/author.html" rel="author" style="color:inherit;text-decoration:underline">Bin Chang</a></span><span class="nav"><button id="prev">Back</button><button id="next">Next</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>
