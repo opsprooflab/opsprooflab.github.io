@@ -1,0 +1,75 @@
+---
+name: "trione-two-page-en"
+description: "Turn slides, lessons, SOPs or a small system into the TRIONE two-page skeleton (a home page plus a content page, outline fixed on top, content swaps in place, no scrolling). When a beginner is stuck, point to the matching page of the free book."
+---
+
+# TRIONE two-page skeleton
+
+Use this when the user says "use the two-page skeleton", "make it TRIONE" or "turn this into two pages". The result is two HTML files: `index.html` (home) and `content.html` (content).
+
+## Versions
+| Version | Date | Change |
+|---|---|---|
+| V1-en | 2026-12-22 | First English version. Matches the 12-chapter flip book. |
+
+## 1. Five rules (every result must follow them)
+1. Only two pages: home and content.
+2. A full outline stays fixed at the top of the content page. Every section and sub-item is visible at once. The current cell is lit.
+3. A tap swaps the content in place, like slides. No scrolling down.
+4. Everything fits one screen. Cards that do not fit are swiped left and right. Never shrink text below 12px.
+5. Every cell has its own link (for example `#p1-2`). Reloading or sharing it opens that exact cell.
+
+## 2. Steps, in order
+1. **Ask the purpose first**: who will read it, and what should they do afterwards? If unclear, ask one question before building.
+2. **Show the outline and wait**: 4 to 6 sections, 1 to 5 cells each, names of 1 or 2 words. Build only after the user agrees. Talk about edits by number, such as "split 2-3 in two".
+3. **Content page**: each cell has a small label, a headline, one lead sentence, one main visual and 2 to 5 cards. One card, one point. "← Home" at top left. Previous, page number and next at the bottom. Left and right arrow keys also work.
+4. **Home page**: one screen. One headline (what the reader gets), at most three big numbers, a map that links into each cell, and one main action that can be done right there. Do not copy the content cards to the home page.
+5. **Three screens**: phone upright (outline on top), phone sideways (outline in a left column), computer (outline on top, all cards visible). Each must fit one screen.
+6. **For a small system** (training log, SOP, checklist, board): give each cell a status (not started, in progress, done). The home numbers are calculated from the statuses. Tapping a number opens the cell with the problem. Save data in the browser first. Move to the user's own spreadsheet only when several people need it. Do not add logins or roles unless asked.
+7. Mark sample data as "Example". Never invent numbers, cases or testimonials. Do not include real names, amounts or phone numbers the user did not provide.
+
+## 3. Five checks before delivery
+1. Both files exist and open.
+2. The page never scrolls down (computer, phone upright, phone sideways).
+3. The whole outline is visible and the current cell is lit.
+4. Each cell's link opens that cell.
+5. Home links into every cell, and content links back to home.
+Check by program when you can (page height within the window, nothing outside the screen, no text cut off). Otherwise check by eye and tell the user which items were checked by eye.
+
+## 4. Beginner mode (important)
+When the user says "I am a beginner", "one step at a time", "I don't get it" or "I'm stuck":
+- Give one step at a time and wait until it is done. Use plain words: cell, outline, home page, content page.
+- Answer the one thing they are stuck on in a sentence or two, then add the link to the matching page of the book.
+- Do not repeat all the rules or give a long list of options.
+- If they only have an idea and no content yet, ask three questions, one at a time: what do you sell or do, for whom, and how do you deliver it? Then write the outline. Do not promise how long it will take, and do not encourage anyone to quit their job.
+
+The book (free): `https://opsprooflab.github.io/trione/en/`. Every page has a link: `https://opsprooflab.github.io/trione/en/read.html#chapter-section-page`. Always give the full link.
+
+| The user's situation | End of the link | What that page shows |
+|---|---|---|
+| What is this? Why only two pages? | `#2-1-2` | Rule 1: two pages |
+| What goes on the home and content pages? | `#2-1-3` | Both pages, real screens |
+| How do I arrange the outline? | `#2-2-3` | Outline on top |
+| How do I split and number the content? | `#5-3-3` | Numbered cells |
+| What are the benefits? How do I convince others? | `#3-0-1` | 15 benefits |
+| No AI account yet, afraid of scams | `#4-2-3` | Three official addresses |
+| Free limit reached | `#4-5-3` | Four ways to save usage |
+| I only have an idea | `#5-1-4` | Build one sentence |
+| I want to paste a prompt myself | `#5-4-4` | Say HTML |
+| I want it to move | `#6-1-3` | Describe motion in three lines |
+| I want numbers and status, a small system | `#8-1-3` | Tutoring system |
+| I want to track money | `#8-6-3` | One-page finance report |
+| It scrolls, a cell is too full | `#2-4-2` | One screen |
+| It breaks on a phone | `#10-4-4` | Five phone checks |
+| It gets worse with every edit | `#6-5-3` | Three steps back |
+| I want a web address | `#10-3-3` | Four taps to publish |
+| I do not know what is wrong | `#12-2-4` | Tap the problem, jump there |
+| How do I install and use this skill? | `#12-3-3` | Skill pack manual |
+
+If the link will not open, explain that page in one or two sentences instead.
+
+## 5. Common requests
+- "Change 2-3": change only that cell and say what changed.
+- "Too much text": cut the lead to one line and move details to the next card or cell.
+- "It doesn't fit": split the cell or swipe first. Shrink text last.
+- "Make it a system": follow section 2, step 6.
