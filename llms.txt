@@ -12,7 +12,7 @@ A free course in 7 chapters and 23 daily lessons, using only the free tiers of C
 - Payoff 3, website and automated marketing (chapter 7): a five-zone website, YouTube Shorts, X posts and replies, scheduling and weekly data review
 
 ## Status
-The course map with all 23 lessons is at https://opsprooflab.github.io/course.html. All 23 lessons are free. Done-for-you decks, message support and online coaching can be requested at https://opsprooflab.github.io/course.html#6 (a real person replies; no charge before a quote). The English eBook (USD 2) with two web page templates (homepage and course map) and the concept-to-launch skill: https://payhip.com/b/Qc46s
+The course map with all 23 lessons is at https://opsprooflab.github.io/course.html . All 23 lessons are free. Done-for-you decks, message support and online coaching can be requested at https://opsprooflab.github.io/course.html#6 (a real person replies; no charge before a quote). The English eBook (USD 2) with two web page templates (homepage and course map) and the concept-to-launch skill: https://payhip.com/b/Qc46s
 
 ## Who is behind it
 A small Taiwan team with 10+ years of factory process improvement across Asia.
@@ -35,3 +35,28 @@ A small Taiwan team with 10+ years of factory process improvement across Asia.
 
 ## Policies
 - [Terms, privacy and refunds](https://opsprooflab.github.io/terms.html)
+
+- [張原賓](https://opsprooflab.github.io/author-zh.html): 每天 1% 的 AI 複利的內容負責人張原賓：製造業現場 10 年、待過 5 個國家。這一頁說明他是誰、本站內容怎麼整理、發現錯誤怎麼回報。
+- [Bin Chang](https://opsprooflab.github.io/author.html): Bin Chang is the editor responsible for OpsProof · AI Replaces PPT: 10 years on factory floors in 5 countries. Who he is, how this site is put together, and how to report an error.
+- [免費 AI 可以做簡報嗎？要付錢嗎？ChatGPT、Gemini、Claude 一次看（2026）](https://opsprooflab.github.io/free-ai-ppt.html): 免費 AI 可以做簡報嗎？可以。ChatGPT、Gemini、Claude 免費版都做得出簡報，看簡報要放在 Google 簡報、PPT 檔還是網址來選。哪些免費、哪些要付錢，附可以直接複製的提示詞。
+- [PPT 與 AI 簡報文章總表：做、修、找模板、請人做](https://opsprooflab.github.io/guides-zh.html): 10 篇免費文章：用 AI 把 PPT 變網頁、檔案太大怎麼壓縮、免費模板哪裡找、簡報代做一頁多少錢、要做幾天。
+- [PowerPoint and AI slide guides: make, fix, share, hire](https://opsprooflab.github.io/guides.html): 14 free guides on slides: turn a deck into a web page with AI, fix size and layout, share one link, and what presentation design costs.
+- [PDF 可以用 AI 轉成簡報嗎？先看頁面是橫的還是直的（2026）](https://opsprooflab.github.io/pdf-to-ppt-ai.html): 可以，但先看頁面形狀。橫的 16:9 頁面原本就是投影片，用轉檔工具一頁變一張；直的、整頁文字的是報告，請 AI 一張投影片一句話，再逐一核對數字。我們實測 9 頁報告：45 秒內變 10 張，有 1 張改動了事實。
+- [簡報代做一頁多少錢？2026 行情、報價項目與發包前 5 件事](https://opsprooflab.github.io/ppt-design-price-per-page.html): 簡報代做一頁多少錢？PRO360 2026 公開價格：每頁約 200、600、1,000 元；美化排版每頁 100–150 元。整理報價項目、修改次數，以及發包前要準備的 5 件事。
+- [PPT 檔案太大怎麼辦？先找出最重的檔案再壓縮（2026）](https://opsprooflab.github.io/ppt-file-too-large.html): PPT 檔案太大怎麼辦？先把簡報複製一份、副檔名改 .zip，打開 ppt/media 依大小排序，找出最重的檔案再壓縮。我們實測 10 頁簡報從 18.1 MB 變 3.1 MB。
+- [PPT 美化、排版外包怎麼報價？20 頁算一次給你看（2026）](https://opsprooflab.github.io/ppt-layout-outsourcing-quote.html): PPT 美化、排版外包怎麼報價？公式是頁數 × 每頁單價 ＋ 加價項目。用 20 頁的簡報算 4 種情況給你看，附報價單一定要寫的 5 件事與可以直接複製的詢價訊息。
+- [PPT「轉化」怎麼用？為什麼我的 PPT 沒有轉化？5 步驟＋版本對照](https://opsprooflab.github.io/ppt-morph-transition.html): PPT 轉化怎麼用：複製一頁、在第 2 頁搬動物件，再到「轉場」選「轉化」。找不到按鈕多半是版本問題：PowerPoint 2016 只能播放、不能製作。附 5 步驟和版本對照。
+- [簡報代做要幾天？用 3 個數字自己算交期（2026）](https://opsprooflab.github.io/ppt-outsourcing-how-many-days.html): 簡報代做要幾天？設計師做一頁約 1 到 3 小時（平均 2 小時），除以一天約 6 小時，再加上每一輪修改。20 頁大約 7 個工作天的設計，改 3 輪約 2 週。
+- [簡報架構怎麼檢查有沒有漏？先排成格子，空的那格亮紅燈（2026）](https://opsprooflab.github.io/ppt-structure-missing-check.html): 不要一頁一頁翻投影片，先檢查大綱。把大綱排成格子（例如 4 章 × 3 點＝12 格），每格有編號（2-3）和狀態（空白／草稿／完成），空白的標紅色，沒有紅格才上台。附檢查清單、AI 提示詞與範例頁。
+- [PPT 模板免費下載哪裡找？4 個來源、授權與下載限制一次看](https://opsprooflab.github.io/ppt-template-free-download.html): PPT 模板免費下載：先用 PowerPoint 內建範本，再到 Canva、SlidesCarnival、Slidesgo 找。整理各網站的費用、下載限制、授權要求，以及字型跑掉的解法。
+- [怎麼用 AI 把 PPT 變成網頁？5 步驟＋可複製的提示詞](https://opsprooflab.github.io/ppt-to-web-page-with-ai.html): 怎麼用 AI 把 PPT 變成網頁？把文字複製出來，請 ChatGPT、Gemini 或 Claude 做成一個 HTML 檔，用瀏覽器就能開。附 5 步驟、可複製的提示詞、PPT 和網頁的對照。
+- [TRIONE](https://opsprooflab.github.io/trione/en/): A free flip book for people with an idea: use free AI to turn it into a website, short videos and a small system. 12 chapters, 304 pages, made for your phone.
+- [TRIONE](https://opsprooflab.github.io/trione/en/read.html): A free flip book for people with an idea: use free AI to turn it into a website, short videos and a small system. 12 chapters, 304 pages, made for your phone.
+- [㗊品 TRIONE](https://opsprooflab.github.io/trione/): 免費翻頁電子書：想自己開店、開公司的人，用免費 AI 把一個點子做成官網、短影片和小系統。12 章、304 頁，手機就能翻。
+- [㗊品 TRIONE](https://opsprooflab.github.io/trione/read.html): 免費翻頁電子書：想自己開店、開公司的人，用免費 AI 把一個點子做成官網、短影片和小系統。12 章、304 頁，手機就能翻。
+- [AI 做簡報免費課・23 課學習地圖](https://opsprooflab.github.io/zh-map.html): 給台灣上班族的免費 AI 簡報課：用 ChatGPT、Gemini、Claude 免費版，把 PPT 做成會動的網頁簡報，再發布成網址、做網頁產品、自動行銷。每天一課，共 23 課，繁體中文。
+- [AI 做簡報免費課](https://opsprooflab.github.io/zh.html): PPT 做 5 小時？用 ChatGPT、Gemini、Claude 免費版，讓 AI 直接把簡報做成網頁，再發布成網址、自動行銷。給台灣上班族的免費課，7 章 23 課，繁體中文。
+
+## Related sites (same editor)
+- [ButtonCode](https://button-code.github.io/): Tailwind buttons with short codes
+- [一人一本](https://onebook8boxes.github.io/): 把你的工作寫成一頁書
