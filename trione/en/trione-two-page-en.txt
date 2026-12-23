@@ -11,6 +11,7 @@ Use this when the user says "use the two-page skeleton", "make it TRIONE" or "tu
 | Version | Date | Change |
 |---|---|---|
 | V1-en | 2026-12-22 | First English version. Matches the 12-chapter flip book. |
+| V2-en | 2026-12-23 | The book now runs Pain, Structure, Align, Build, plus an appendix. Page links start with p. All links below are updated; old links still forward to the right page. |
 
 ## 1. Five rules (every result must follow them)
 1. Only two pages: home and content.
@@ -43,28 +44,28 @@ When the user says "I am a beginner", "one step at a time", "I don't get it" or 
 - Do not repeat all the rules or give a long list of options.
 - If they only have an idea and no content yet, ask three questions, one at a time: what do you sell or do, for whom, and how do you deliver it? Then write the outline. Do not promise how long it will take, and do not encourage anyone to quit their job.
 
-The book (free): `https://opsprooflab.github.io/trione/en/`. Every page has a link: `https://opsprooflab.github.io/trione/en/read.html#chapter-section-page`. Always give the full link.
+The book (free): `https://opsprooflab.github.io/trione/en/`. Every page has a link: `https://opsprooflab.github.io/trione/en/read.html#pchapter-section-page` (for example `#p3-1-2`; keep the p). Always give the full link.
 
 | The user's situation | End of the link | What that page shows |
 |---|---|---|
-| What is this? Why only two pages? | `#2-1-2` | Rule 1: two pages |
-| What goes on the home and content pages? | `#2-1-3` | Both pages, real screens |
-| How do I arrange the outline? | `#2-2-3` | Outline on top |
-| How do I split and number the content? | `#5-3-3` | Numbered cells |
-| What are the benefits? How do I convince others? | `#3-0-1` | 15 benefits |
-| No AI account yet, afraid of scams | `#4-2-3` | Three official addresses |
-| Free limit reached | `#4-5-3` | Four ways to save usage |
-| I only have an idea | `#5-1-4` | Build one sentence |
-| I want to paste a prompt myself | `#5-4-4` | Say HTML |
-| I want it to move | `#6-1-3` | Describe motion in three lines |
-| I want numbers and status, a small system | `#8-1-3` | Tutoring system |
-| I want to track money | `#8-6-3` | One-page finance report |
-| It scrolls, a cell is too full | `#2-4-2` | One screen |
-| It breaks on a phone | `#10-4-4` | Five phone checks |
-| It gets worse with every edit | `#6-5-3` | Three steps back |
-| I want a web address | `#10-3-3` | Four taps to publish |
-| I do not know what is wrong | `#12-2-4` | Tap the problem, jump there |
-| How do I install and use this skill? | `#12-3-3` | Skill pack manual |
+| What is this? Why only two pages? | `#p3-1-2` | Rule 1: two pages |
+| What goes on the home and content pages? | `#p3-1-3` | Both pages, real screens |
+| How do I arrange the outline? | `#p3-2-3` | Outline on top |
+| How do I split and number the content? | `#p4-3-3` | Numbered cells |
+| What are the benefits? How do I convince others? | `#p6-5-1` | 15 benefits |
+| No AI account yet, afraid of scams | `#p2-3-3` | Three official addresses |
+| Free limit reached | `#p7-4-3` | Four ways to save usage |
+| I only have an idea | `#p4-1-4` | Build one sentence |
+| I want to paste a prompt myself | `#p7-2-4` | Say HTML |
+| I want it to move | `#p5-2-3` | Describe motion in three lines |
+| I want numbers and status, a small system | `#p9-1-3` | Tutoring system |
+| I want to track money | `#p9-6-3` | One-page finance report |
+| It scrolls, a cell is too full | `#p3-4-2` | One screen |
+| It breaks on a phone | `#p11-5-4` | Five phone checks |
+| It gets worse with every edit | `#p7-3-3` | Three steps back |
+| I want a web address | `#p11-4-3` | Four taps to publish |
+| I do not know what is wrong | `#p13-2-4` | Tap the problem, jump there |
+| How do I install and use this skill? | `#p13-3-3` | Skill pack manual |
 
 If the link will not open, explain that page in one or two sentences instead.
 
