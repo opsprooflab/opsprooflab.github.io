@@ -18,6 +18,7 @@ The course map with all 23 lessons is at https://opsprooflab.github.io/course.ht
 A small Taiwan team with 10+ years of factory process improvement across Asia.
 
 ## Guides
+- [How do you automate daily reports with AI?](https://opsprooflab.github.io/automate-daily-reports-with-ai.html): write the job once as a prompt, run it on a fixed schedule, keep one human step; our own schedule runs 13 times a day and starts 21 jobs at 12:00 (counted 2026-12-22)
 - [How to turn a PowerPoint into a web page with AI](https://opsprooflab.github.io/turn-powerpoint-into-web-page-with-ai.html): 5 steps, a prompt to copy, and when a web page beats a .pptx file
 - [How to share a PowerPoint as a link instead of an attachment](https://opsprooflab.github.io/share-powerpoint-as-link.html): 5 steps, a message to copy, and three kinds of link compared
 - [How to send a link to one specific slide in PowerPoint or Google Slides](https://opsprooflab.github.io/link-to-specific-slide.html): 6 steps, a message to copy, and how web pages give every page its own address
@@ -56,6 +57,8 @@ A small Taiwan team with 10+ years of factory process improvement across Asia.
 - [㗊品 TRIONE](https://opsprooflab.github.io/trione/read.html): 免費翻頁電子書：想自己開店、開公司的人，用免費 AI 把一個點子做成官網、短影片和小系統。痛點、梳理、對焦、實作 4 段，324 頁，手機就能翻。
 - [AI 做簡報免費課・23 課學習地圖](https://opsprooflab.github.io/zh-map.html): 給台灣上班族的免費 AI 簡報課：用 ChatGPT、Gemini、Claude 免費版，把 PPT 做成會動的網頁簡報，再發布成網址、做網頁產品、自動行銷。每天一課，共 23 課，繁體中文。
 - [AI 做簡報免費課](https://opsprooflab.github.io/zh.html): PPT 做 5 小時？用 ChatGPT、Gemini、Claude 免費版，讓 AI 直接把簡報做成網頁，再發布成網址、自動行銷。給台灣上班族的免費課，7 章 23 課，繁體中文。
+
+- [AI 自動化流程怎麼開始？先把每天的報表交給排程](https://opsprooflab.github.io/ai-automation-workflow-daily-report.html): 把每天的報表寫成一段提示詞、設定固定時間讓 AI 排程自己跑，人只看一份回報；我們的排程一天 13 趟、中午 12 點同時開工 21 個項目（2026-12-22 數）。
 
 ## Related sites (same editor)
 - [ButtonCode](https://button-code.github.io/): Tailwind buttons with short codes

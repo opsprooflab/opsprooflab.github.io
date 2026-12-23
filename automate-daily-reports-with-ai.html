@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do you automate daily reports with AI? Our 12:00 schedule, step by step (2026)</title>
+<meta name="description" content="Write the report job once as a prompt, put it on a fixed schedule, and keep one human step: read one report and approve anything that costs money or needs a password. Our own schedule runs 13 times a day and starts 21 jobs at 12:00. 5 steps, a prompt to copy, limits.">
+<link rel="canonical" href="https://opsprooflab.github.io/automate-daily-reports-with-ai.html"><link rel="alternate" hreflang="en" href="https://opsprooflab.github.io/automate-daily-reports-with-ai.html"><link rel="alternate" hreflang="zh-Hant" href="https://opsprooflab.github.io/ai-automation-workflow-daily-report.html"><meta property="og:image" content="https://opsprooflab.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="How do you automate daily reports with AI?">
+<meta property="og:description" content="Write the report job once as a prompt, put it on a fixed schedule, and keep one human step: read one report an">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://opsprooflab.github.io/automate-daily-reports-with-ai.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How do you automate daily reports with AI?", "description": "Write the report job once as a prompt, put it on a fixed schedule, and keep one human step: read one report and approve anything that costs money or needs a password. Our own schedule runs 13 times a day and starts 21 jobs at 12:00. 5 steps, a prompt to copy, limits.", "inLanguage": "en", "author": {"@type": "Person", "name": "Bin Chang", "alternateName": "張原賓", "url": "https://opsprooflab.github.io/author.html"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "step": [{"@type": "HowToStep", "name": "Pick one daily report", "text": "Write down where its numbers live (a sheet, an inbox, a dashboard) and who reads it."}, {"@type": "HowToStep", "name": "Write the job once as a prompt", "text": "Inputs, the order of steps, the format of the report, and what the AI must not do."}, {"@type": "HowToStep", "name": "Put it on a fixed schedule", "text": "Use a scheduled task in your AI tool or an automation tool. Start with one job, not twenty."}, {"@type": "HowToStep", "name": "Keep one human step", "text": "The run ends with a short report. You approve anything that costs money, sends messages as you or needs a password."}, {"@type": "HowToStep", "name": "Log every run", "text": "Write done, stuck or why. When a run goes wrong, fix the prompt, not just that day's output."}], "image": "https://opsprooflab.github.io/og.jpg", "publisher": {"@type": "Organization", "name": "OpsProof", "url": "https://opsprooflab.github.io/", "sameAs": "https://www.youtube.com/@OpsProof"}, "mainEntityOfPage": "https://opsprooflab.github.io/automate-daily-reports-with-ai.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How do you automate daily reports with AI?", "description": "Write the report job once as a prompt, put it on a fixed schedule, and keep one human step: read one report and approve anything that costs money or needs a password. Our own schedule runs 13 times a day and starts 21 jobs at 12:00. 5 steps, a prompt to copy, limits.", "inLanguage": "en", "author": {"@type": "Person", "name": "Bin Chang", "alternateName": "張原賓", "url": "https://opsprooflab.github.io/author.html"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://opsprooflab.github.io/og.jpg", "publisher": {"@type": "Organization", "name": "OpsProof", "url": "https://opsprooflab.github.io/", "sameAs": "https://www.youtube.com/@OpsProof"}, "mainEntityOfPage": "https://opsprooflab.github.io/automate-daily-reports-with-ai.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Can AI write my daily report automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the data is somewhere it can read, such as a sheet, an inbox or a dashboard, and you give it a fixed prompt and a fixed time. It cannot report numbers it cannot open, so tell it to write \"could not read\" instead of guessing."}}, {"@type": "Question", "name": "What should I automate first?", "acceptedAnswer": {"@type": "Answer", "text": "One report you make every day with the same steps and the same sources. Run it on a schedule for a week, read every output, and only then add a second job."}}, {"@type": "Question", "name": "Do free AI tools have limits?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free plans limit how many messages or tasks you can run, and scheduled features are often on paid plans. Check your plan before you rely on it, and keep a manual way to make the report."}}, {"@type": "Question", "name": "What should stay human?", "acceptedAnswer": {"@type": "Answer", "text": "Anything that spends money, sends a message in your name, signs in, accepts terms or deletes data. Let the AI prepare it and list it in the report; a person does the last click."}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:calc(50%/var(--n,5));top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 100%/var(--n,5));transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{font-size:10px;line-height:1.3}footer span.f a:nth-of-type(2){display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font:.82em/1.55 ui-monospace,Consolas,monospace;color:#e9ecf3}
+.copy{align-self:flex-start;flex:none}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+table.t{width:100%;border-collapse:collapse;font-size:.95em}table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}table.t th{color:var(--mut);font-weight:700}table.t td b{color:var(--lime)}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-weight:800}.bars i{display:block;height:26px;border-radius:8px}
+@media (max-height:450px){body{font-size:12.5px;line-height:1.45}header{padding:3px 14px}.eye{display:none}h1{font-size:19px!important}nav.route{padding:3px 14px 2px}nav.route::before,nav.route i.fill{top:16px}nav.route button b{width:24px;height:24px;font-size:12px;border-radius:8px}nav.route button span{font-size:10px}main{padding:4px 14px 2px}pre{font-size:.66em;line-height:1.35;padding:5px 10px}.card{padding:8px 12px}.card.on{font-size:1em;align-content:start}.card dl{gap:2px 10px}.src{font-size:10.5px}.pick{gap:4px}.pick button{padding:5px 8px;font-size:.92em}footer{padding:2px 14px 4px}h2{font-size:15px}section.pg{gap:5px}.go button{padding:6px 10px}}
+</style>
+</head>
+<body style="--n:6">
+<header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/guides.html">All guides</a></header>
+<nav class="route" id="route" aria-label="The six stops on this page"><i class="fill"></i><button data-i="0"><b>1</b><span>Answer</span></button><button data-i="1"><b>2</b><span>Steps</span></button><button data-i="2"><b>3</b><span>Prompt</span></button><button data-i="3"><b>4</b><span>Our setup</span></button><button data-i="4"><b>5</b><span>FAQ</span></button><button data-i="5"><b>6</b><span>Next</span></button></nav>
+<div class="top"><div class="eye">AI WORKFLOW · SCHEDULE · DAILY REPORT</div><h1>How do you automate daily reports with AI?</h1></div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>Short answer:</b> <mark>put the report on a schedule, not in your calendar</mark>. Write the job once as a prompt (where the data is, what to count, what to send), let a scheduled AI task run it at a fixed time, and keep <b>one human step</b>: you read one report and approve anything that spends money, sends a message as you or needs a password. Our own schedule runs <b>13 times a day</b>; at <b>12:00</b> it starts <b>21 jobs</b> at once, and a person reads <b>1 report</b>.</p></div>
+ <div class="go"><button data-go="1">5 steps<small>do this first</small></button><button data-go="2">The prompt<small>copy it</small></button><button data-go="3">Our real schedule<small>13 runs a day</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>5 steps to automate a daily report</h2><div class="split"><div class="pick" data-group="steps"><button>1. Pick one daily report</button><button>2. Write the job once as a prompt</button><button>3. Put it on a fixed schedule</button><button>4. Keep one human step</button><button>5. Log every run</button></div><div><div class="card"><h3>1. Pick one daily report</h3><p>Write down where its numbers live (a sheet, an inbox, a dashboard) and who reads it.</p></div><div class="card"><h3>2. Write the job once as a prompt</h3><p>Inputs, the order of steps, the format of the report, and what the AI must not do.</p></div><div class="card"><h3>3. Put it on a fixed schedule</h3><p>Use a scheduled task in your AI tool or an automation tool. Start with one job, not twenty.</p></div><div class="card"><h3>4. Keep one human step</h3><p>The run ends with a short report. You approve anything that costs money, sends messages as you or needs a password.</p></div><div class="card"><h3>5. Log every run</h3><p>Write done, stuck or why. When a run goes wrong, fix the prompt, not just that day&#x27;s output.</p></div></div></div></section>
+<section class="pg" id="s-3"><h2>The prompt to copy</h2><pre id="prompt">Every day at 12:00 (my time zone):
+1. Read [where the data is: sheet / inbox / dashboard].
+2. Count [my 3 numbers] for yesterday and for the 7 days before.
+3. Compare them: up, down or flat, with the exact numbers.
+4. List anything new that needs a person
+   (a comment, a question, an error).
+5. Write a report of at most 10 lines:
+   what needs me first, then the numbers.
+Rules: never guess a number you could not read;
+write &quot;could not read&quot;. Do not send messages, pay,
+delete or sign in for me: list those for me instead.</pre><button class="cta copy" id="copy">Copy the prompt</button><p class="src">Change the brackets to your own data. AI can misread a number, so the first week, check each report against the source.</p></section>
+<section class="pg" id="s-4"><h2>Our real schedule: tap one</h2><div class="split"><div class="pick" data-group="setup"><button>13 runs a day</button><button>21 jobs at 12:00</button><button>1 report to read</button></div><div><div class="card"><h3>13 runs a day</h3><dl><dt>When</dt><dd>From 08:41 to 23:41 (Taipei)</dd><dt>What</dt><dd>Replies, number checks and two main runs</dd><dt>Who starts it</dt><dd>The schedule, not a person</dd></dl></div><div class="card"><h3>21 jobs at 12:00</h3><dl><dt>When</dt><dd>12:00, all at once</dd><dt>Order</dt><dd>Collect comments → write articles → make videos → upload → check numbers</dd><dt>If one gets stuck</dt><dd>It is skipped and written into the report</dd></dl></div><div class="card"><h3>1 report to read</h3><dl><dt>Who</dt><dd>One person</dd><dt>What it says</dt><dd>What needs a human first, then the numbers</dd><dt>Never automated</dt><dd>Passwords, payments, deleting, replying to customers</dd></dl></div></div></div><p class="src">Counted from our own schedule file, version of 2026-12-22: 13 scheduled runs a day, 21 jobs in the 12:00 run, 45 job starts across the day. This is one small team's setup, not a benchmark.</p></section>
+<section class="pg" id="s-5"><h2>Questions people ask</h2><div class="split"><div class="pick" data-group="faq"><button>Can AI write my daily report automatically?</button><button>What should I automate first?</button><button>Do free AI tools have limits?</button><button>What should stay human?</button></div><div><div class="card"><h3>Can AI write my daily report automatically?</h3><p>Yes, if the data is somewhere it can read, such as a sheet, an inbox or a dashboard, and you give it a fixed prompt and a fixed time. It cannot report numbers it cannot open, so tell it to write &quot;could not read&quot; instead of guessing.</p></div><div class="card"><h3>What should I automate first?</h3><p>One report you make every day with the same steps and the same sources. Run it on a schedule for a week, read every output, and only then add a second job.</p></div><div class="card"><h3>Do free AI tools have limits?</h3><p>Yes. Free plans limit how many messages or tasks you can run, and scheduled features are often on paid plans. Check your plan before you rely on it, and keep a manual way to make the report.</p></div><div class="card"><h3>What should stay human?</h3><p>Anything that spends money, sends a message in your name, signs in, accepts terms or deletes data. Let the AI prepare it and list it in the report; a person does the last click.</p></div></div></div></section>
+<section class="pg" id="s-6"><h2>The takeaway: one prompt, one time, one report</h2><div class="answer bridge" style="flex:none"><p><b>Remember one thing:</b> automate the report, not the decision. One prompt, one fixed time, one report a person reads.</p></div><div class="row"><a class="cta" href="/">OpsProof home</a><a class="cta" href="/guides.html" style="background:#ff3d8b;color:#fff">All guides</a><a class="cta" href="/ai-automation-workflow-daily-report.html" lang="zh-Hant" style="background:#36e2ff">中文版</a></div><p class="src">Free eBook: <a href="https://opsprooflab.github.io/trione/en/">read it online</a> (or <a href="https://payhip.com/b/Qc46s" target="_blank" rel="noopener">US$2 on Payhip</a>).</p></section>
+</main>
+<footer><span class="f"><a href="/">OpsProof</a> · <a href="/guides.html">All guides</a> · Published 2026-12-23 · Editor: <a href="/author.html" rel="author" style="color:inherit;text-decoration:underline">Bin Chang</a></span><span class="nav"><button id="prev">Back</button><button id="next">Next</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>
