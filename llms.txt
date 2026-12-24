@@ -37,7 +37,7 @@ A small Taiwan team with 10+ years of factory process improvement across Asia.
 ## Policies
 - [Terms, privacy and refunds](https://opsprooflab.github.io/terms.html)
 
-- [張原賓](https://opsprooflab.github.io/author-zh.html): 每天 1% 的 AI 複利的內容負責人張原賓：製造業現場 10 年、待過 5 個國家。這一頁說明他是誰、本站內容怎麼整理、發現錯誤怎麼回報。
+- [Bin Chang](https://opsprooflab.github.io/author-zh.html): Who edits this site, how the content is checked, and how to report an error.
 - [Bin Chang](https://opsprooflab.github.io/author.html): Bin Chang is the editor responsible for OpsProof · AI Replaces PPT: 10 years on factory floors in 5 countries. Who he is, how this site is put together, and how to report an error.
 - [免費 AI 可以做簡報嗎？要付錢嗎？ChatGPT、Gemini、Claude 一次看（2026）](https://opsprooflab.github.io/free-ai-ppt.html): 免費 AI 可以做簡報嗎？可以。ChatGPT、Gemini、Claude 免費版都做得出簡報，看簡報要放在 Google 簡報、PPT 檔還是網址來選。哪些免費、哪些要付錢，附可以直接複製的提示詞。
 - [PPT 與 AI 簡報文章總表：做、修、找模板、請人做](https://opsprooflab.github.io/guides-zh.html): 10 篇免費文章：用 AI 把 PPT 變網頁、檔案太大怎麼壓縮、免費模板哪裡找、簡報代做一頁多少錢、要做幾天。
