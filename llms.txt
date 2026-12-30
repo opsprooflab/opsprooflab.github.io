@@ -19,6 +19,7 @@ A small Taiwan team with 10+ years of factory process improvement across Asia.
 
 ## Guides
 - [Why does ChatGPT give different answers to the same question?](https://opsprooflab.github.io/why-does-chatgpt-give-different-answers.html): one table pasted 3 times got 2 opposite decisions; the line "Add up every row again first." was right in 7 of 7 runs; every run listed (tested 2026-12-29)
+- [Why does ChatGPT contradict itself?](https://opsprooflab.github.io/why-does-chatgpt-contradict-itself.html): in 4 of 10 runs it found the wrong total and still used it in the note; the line "Multiply every row again first." was right in 7 of 7 runs; every run listed (tested 2026-12-30)
 - [How do you automate daily reports with AI?](https://opsprooflab.github.io/automate-daily-reports-with-ai.html): write the job once as a prompt, run it on a fixed schedule, keep one human step; our own schedule runs 13 times a day and starts 21 jobs at 12:00 (counted 2026-12-22)
 - [How to turn a PowerPoint into a web page with AI](https://opsprooflab.github.io/turn-powerpoint-into-web-page-with-ai.html): 5 steps, a prompt to copy, and when a web page beats a .pptx file
 - [How to share a PowerPoint as a link instead of an attachment](https://opsprooflab.github.io/share-powerpoint-as-link.html): 5 steps, a message to copy, and three kinds of link compared

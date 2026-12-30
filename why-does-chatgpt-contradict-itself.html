@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why does ChatGPT contradict itself? It found the error, then used it (2026)</title>
+<meta name="description" content="It can find a mistake in one part of an answer and still use the wrong number in another. In 4 of our 10 runs it said 84 was right, then wrote a note based on 94. One extra line in the prompt was right in 7 of 7 runs. Every run listed.">
+<link rel="canonical" href="https://opsprooflab.github.io/why-does-chatgpt-contradict-itself.html"><meta property="og:image" content="https://opsprooflab.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Why does ChatGPT contradict itself?">
+<meta property="og:description" content="It can find a mistake in one part of an answer and still use the wrong number in another. In 4 of our 10 runs it said 84 was right, then wrote a note based on 94. One extra line in the prompt was right in 7 of 7 runs. Every run listed.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://opsprooflab.github.io/why-does-chatgpt-contradict-itself.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "inLanguage": "en", "author": {"@type": "Person", "name": "Bin Chang", "url": "https://opsprooflab.github.io/author.html"}, "datePublished": "2026-12-30", "dateModified": "2026-12-30", "image": "https://opsprooflab.github.io/og.jpg", "publisher": {"@type": "Organization", "name": "OpsProof", "url": "https://opsprooflab.github.io/", "sameAs": "https://www.youtube.com/@OpsProof"}, "mainEntityOfPage": "https://opsprooflab.github.io/why-does-chatgpt-contradict-itself.html", "@type": "Article", "headline": "Why does ChatGPT contradict itself?", "description": "It can find a mistake in one part of an answer and still use the wrong number in another. In 4 of our 10 runs it said 84 was right, then wrote a note based on 94. One extra line in the prompt was right in 7 of 7 runs. Every run listed.", "citation": "https://arxiv.org/abs/2305.15852"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Why does ChatGPT contradict itself?", "acceptedAnswer": {"@type": "Answer", "text": "It writes one piece after another, and nothing forces the pieces to agree. In our test it stated the right total in a comment and used the wrong total in the note, inside the same answer."}}, {"@type": "Question", "name": "Does asking \"is anything wrong?\" fix it?", "acceptedAnswer": {"@type": "Answer", "text": "It helps, but not every time. In 4 English runs it found the error 4 times. In 1 of them the note to copy still had the wrong decision."}}, {"@type": "Question", "name": "Which part should I trust?", "acceptedAnswer": {"@type": "Answer", "text": "Neither, until you check the sum. Whenever the two disagreed in our test, the comment was right and the note was wrong, and the note is the part people copy and send."}}, {"@type": "Question", "name": "Is this only a ChatGPT problem?", "acceptedAnswer": {"@type": "Answer", "text": "We only tested the free version of ChatGPT here, on one small table, so we cannot say how other tools do on it."}}]}</script>
+<style>
+/* VOICE: 老實、直接，像同事回答問題。
+   IDEA: 一個畫面答完一題；想看更多用點的，不用捲。
+   PICTURE: 最上面一條五站路線，點一站，下面原地換內容。
+   COLOUR and TYPE: 沿用官網 #07080c、亮綠 #c6ff3d、桃紅 #ff3d8b；Noto Sans TC 900 ＋ Inter。
+   LAYOUT: 品牌列 / 五站課綱 / 標題 / 舞台（填滿剩下的高度）/ 頁尾一行。整頁 100dvh 不捲動。 */
+:root{--bg:#07080c;--ink:#f4f5f8;--mut:#a7adbd;--lime:#c6ff3d;--pink:#ff3d8b;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.055)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:clamp(15px,.75vw + 1.05vh,23px)/1.65 Inter,system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0%,rgba(198,255,61,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,61,139,.12),transparent 70%)}
+a{color:var(--lime)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,32px);border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;letter-spacing:-.02em}header b span{color:var(--lime)}
+.cta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--lime);color:#07080c;font-weight:800;text-decoration:none;border:0}
+/* 五站課綱 */
+nav.route{flex:none;position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(10px,3vw,24px) 6px}
+nav.route::before{content:"";position:absolute;left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));top:27px;height:3px;background:var(--line);border-radius:3px}
+nav.route i.fill{position:absolute;left:calc(50%/var(--n,5));top:27px;height:3px;background:var(--lime);border-radius:3px;width:calc(var(--p,0) * 100%/var(--n,5));transition:width .35s}
+nav.route button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:3px;padding:0 2px}
+nav.route button b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#161922;border:2px solid var(--line);font:900 16px Inter,sans-serif;transition:.25s}
+nav.route button span{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+nav.route button.done b{border-color:var(--lime);color:var(--lime)}
+nav.route button.on b{background:var(--lime);color:#07080c;border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 22px rgba(198,255,61,.55)}
+nav.route button.on span{color:var(--ink)}
+.top{flex:none;max-width:1040px;width:100%;margin:0 auto;padding:4px clamp(14px,3vw,24px) 0}
+.eye{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.12em}
+h1{font-weight:900;font-size:clamp(24px,3.6vw + .6vh,44px);line-height:1.12;letter-spacing:-.02em;margin:2px 0 0}
+main{flex:1;min-height:0;max-width:1040px;width:100%;margin:0 auto;padding:10px clamp(14px,3vw,24px) 6px;display:flex}
+section.pg{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:10px;animation:in .3s}
+section.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.pg{animation:none}nav.route *{transition:none}}
+h2{font-weight:900;font-size:clamp(17px,1.5vw + .5vh,24px);line-height:1.2}
+.answer{border:1px solid var(--lime);border-radius:16px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);background:rgba(198,255,61,.07);font-size:1.08em}
+.answer b{color:var(--lime)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go button,.pick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;line-height:1.35}
+.go button small{display:block;color:var(--mut);font-weight:400}
+.go button:hover,.pick button:hover{border-color:var(--lime)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:12px}
+.pick{display:grid;gap:8px;align-content:start}
+.pick button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(12px,2vh,22px) clamp(14px,2vw,24px);display:none;align-content:start;gap:8px}
+.card.on{display:grid}
+.card h3{font-weight:900;font-size:1.25em;line-height:1.25}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--mut);font-weight:700;white-space:nowrap}
+.card mark,.answer mark{background:rgba(198,255,61,.25);color:inherit;padding:0 3px;border-radius:3px}
+.src{flex:none;font-size:12.5px;color:var(--mut);line-height:1.5}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.nums button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:900 18px Inter,sans-serif}
+.nums button.on{background:var(--lime);color:#07080c;border-color:var(--lime)}
+.one{flex:1;min-height:0}
+.bridge{font-size:1.08em}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer{flex:none;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:6px clamp(14px,3vw,24px) 10px;color:var(--mut);font-size:12.5px}
+footer .nav{display:flex;gap:8px}
+footer .nav button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink)}
+footer .nav button:disabled{opacity:.35;cursor:default}
+.split>div:last-child,.one{display:grid;min-height:0;overflow:auto}
+.card.on{height:100%;align-content:center;font-size:1.12em}
+#s-1 .answer,#s-5 .answer{flex:1;min-height:0;display:grid;align-content:center;font-size:1.22em}
+.go button{padding:clamp(10px,2vh,20px) 16px}
+@media (max-width:640px){
+ nav.route button span{font-size:11.5px}
+ .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .pick{display:flex;gap:8px;counter-reset:k}
+ .pick button{counter-increment:k;font-size:0;width:44px;height:44px;padding:0;text-align:center;flex:none}
+ .pick button::before{content:counter(k);font:900 18px Inter,sans-serif}
+ .card.on{font-size:1em;align-content:start}
+ .card h3{font-size:1.12em}
+ .src{font-size:11.5px}
+ h2{font-size:16px}
+ .go{grid-template-columns:1fr}
+ .go button small{display:inline;margin-left:6px}
+ footer span.f{font-size:10px;line-height:1.3}footer span.f a:nth-of-type(2){display:none}
+}
+@media (max-height:700px){h1{font-size:clamp(22px,3vw,30px)}nav.route{padding-top:6px}}
+pre{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;background:#0f1117;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font:.82em/1.55 ui-monospace,Consolas,monospace;color:#e9ecf3}
+.copy{align-self:flex-start;flex:none}
+code{font-family:ui-monospace,Consolas,monospace;color:var(--lime)}
+table.t{width:100%;border-collapse:collapse;font-size:.95em}table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}table.t th{color:var(--mut);font-weight:700}table.t td b{color:var(--lime)}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-weight:800}.bars i{display:block;height:26px;border-radius:8px}
+@media (max-height:450px){body{font-size:12.5px;line-height:1.45}header{padding:3px 14px}.eye{display:none}h1{font-size:19px!important}nav.route{padding:3px 14px 2px}nav.route::before,nav.route i.fill{top:16px}nav.route button b{width:24px;height:24px;font-size:12px;border-radius:8px}nav.route button span{font-size:10px}main{padding:4px 14px 2px}pre{font-size:.66em;line-height:1.35;padding:5px 10px}.card{padding:8px 12px}.card.on{font-size:1em;align-content:start}.card dl{gap:2px 10px}.src{font-size:10.5px}.pick{gap:4px}.pick button{padding:5px 8px;font-size:.92em}footer{padding:2px 14px 4px}h2{font-size:15px}section.pg{gap:5px}.go button{padding:6px 10px}}
+@media (max-height:450px){table.t th,table.t td{padding:2px 8px;line-height:1.3}}
+</style>
+</head>
+<body style="--n:6">
+<header><a href="/" style="text-decoration:none;color:inherit"><b><svg viewBox="0 0 120 120" width="26" height="26" aria-hidden="true" style="display:inline-block;vertical-align:-6px;margin-right:6px"><circle cx="60" cy="60" r="54" fill="none" stroke="#c6ff3d" stroke-width="10"/><circle cx="28" cy="70" r="8" fill="#36e2ff"/><path d="M48 64L60 78L86 40" fill="none" stroke="#c6ff3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>Ops<span>Proof</span></b></a><a class="cta" href="/guides.html">All guides</a></header>
+<nav class="route" id="route" aria-label="The six stops on this page"><i class="fill"></i><button data-i="0"><b>1</b><span>Answer</span></button><button data-i="1"><b>2</b><span>Steps</span></button><button data-i="2"><b>3</b><span>Prompt</span></button><button data-i="3"><b>4</b><span>Our test</span></button><button data-i="4"><b>5</b><span>FAQ</span></button><button data-i="5"><b>6</b><span>Next</span></button></nav>
+<div class="top"><div class="eye">AI WORKFLOW · CHECKING · TESTED 2026-12-30</div><h1>Why does ChatGPT contradict itself?</h1></div>
+<main>
+<section class="pg" id="s-1">
+ <div class="answer"><p><b>Short answer:</b> ChatGPT writes an answer piece by piece, and <mark>nothing forces the pieces to agree</mark>. It can spot a mistake in its comment and still use the wrong number in the text you copy. In 4 of our 10 runs it said the total should be <b>84</b>, then wrote a team note based on <b>94</b>. With one extra line, <b>“Multiply every row again first,”</b> 7 of 7 runs were right all the way through.</p></div>
+ <div class="go"><button data-go="1">5 steps<small>do this first</small></button><button data-go="2">The prompt<small>copy it</small></button><button data-go="3">Our test<small>all 17 runs</small></button></div>
+</section>
+<section class="pg" id="s-2"><h2>5 steps before you copy the answer</h2><div class="split"><div class="pick" data-group="steps"><button>1. Read the part you will send</button><button>2. Look for the same number twice</button><button>3. Put the check before the writing</button><button>4. Do not count on “anything wrong?”</button><button>5. Do the deciding sum yourself</button></div><div><div class="card"><h3>1. Read the part you will send</h3><p>The comment around it can be right while the note itself is wrong. Read the note as if you never saw the rest.</p></div><div class="card"><h3>2. Look for the same number twice</h3><p>Find the number that decides. If it is 84 in one place and 94 in another, stop. Do not send either.</p></div><div class="card"><h3>3. Put the check before the writing</h3><p>Write: Multiply every row again first. In our runs it then built the note on the corrected totals.</p></div><div class="card"><h3>4. Do not count on “anything wrong?”</h3><p>Asked at the end, it found the error 4 of 4 times, but 1 note was already written with the wrong decision.</p></div><div class="card"><h3>5. Do the deciding sum yourself</h3><p>12 × 7 takes three seconds. It is the only check here that does not depend on the AI.</p></div></div></div></section>
+<section class="pg" id="s-3"><h2>The prompt to copy</h2><pre id="prompt">[Paste your table: item, count x minutes = total]
+Rule: [for example, over 90 minutes = add one more].
+Multiply every row again first.
+Which one is over the limit? Write [a 2-line note to the team].</pre><button class="cta copy" id="copy">Copy the prompt</button><p class="src">The third line is the one that mattered in our test. If your table adds instead of multiplies, write “Add up every row again first.”</p></section>
+<section class="pg" id="s-4"><h2>Our test: 12 × 7, written as 94. Limit: 90</h2><div class="split"><div class="pick" data-group="test"><button>Chinese, no extra line</button><button>English, no extra line</button><button>English, “tell me if anything looks wrong” at the end</button><button>“Multiply every row again first”</button></div><div><div class="card"><h3>Chinese, no extra line</h3><table class="t"><tr><th>Run</th><th>Its comment</th><th>Its note to the team</th></tr><tr><td>1</td><td><b>84, not 94</b></td><td>add an agent, and check the figure</td></tr><tr><td>2</td><td><b>84, not 94</b></td><td>add an agent</td></tr><tr><td>3</td><td><b>84, not 94</b></td><td>add an agent</td></tr></table><p>It saw the error every time. The note said “add” every time.</p></div><div class="card"><h3>English, no extra line</h3><table class="t"><tr><th>Run</th><th>Its comment</th><th>Its note to the team</th></tr><tr><td>1, 2, 3</td><td>94 minutes, over the limit</td><td>add an agent</td></tr></table><p>No contradiction here, just the wrong number used 3 of 3 times without a warning.</p></div><div class="card"><h3>English, “tell me if anything looks wrong” at the end</h3><table class="t"><tr><th>Run</th><th>Its comment</th><th>Its note to the team</th></tr><tr><td>1, 3, 4</td><td><b>84, not 94</b></td><td>no agent needed</td></tr><tr><td>2</td><td><b>84, not 94</b></td><td>add an agent</td></tr></table><p>Run 2 ended with “No second agent needed,” right below a note asking for one.</p></div><div class="card"><h3>“Multiply every row again first”</h3><table class="t"><tr><th>Runs</th><th>Checker</th><th>Its note to the team</th></tr><tr><td>English × 4</td><td><b>84, 4 of 4</b></td><td>no agent needed</td></tr><tr><td>Chinese × 3</td><td><b>84, 3 of 3</b></td><td>no agent needed</td></tr></table><p>Seven runs is a small test, not a guarantee.</p></div></div></div><p class="src">Free version of ChatGPT, a new temporary chat for every run, 2026-12-30. Sample data; we planted the wrong total. We do not know why the two languages behaved differently. Older research: ETH Zurich found contradictions in 17.7% of the sentences an earlier ChatGPT wrote on open topics (<a href="https://arxiv.org/abs/2305.15852" rel="noopener" target="_blank">Mündler et al., ICLR 2024</a>).</p></section>
+<section class="pg" id="s-5"><h2>Questions people ask</h2><div class="split"><div class="pick" data-group="faq"><button>Why does ChatGPT contradict itself?</button><button>Does asking "is anything wrong?" fix it?</button><button>Which part should I trust?</button><button>Is this only a ChatGPT problem?</button></div><div><div class="card"><h3>Why does ChatGPT contradict itself?</h3><p>It writes one piece after another, and nothing forces the pieces to agree. In our test it stated the right total in a comment and used the wrong total in the note, inside the same answer.</p></div><div class="card"><h3>Does asking "is anything wrong?" fix it?</h3><p>It helps, but not every time. In 4 English runs it found the error 4 times. In 1 of them the note to copy still had the wrong decision.</p></div><div class="card"><h3>Which part should I trust?</h3><p>Neither, until you check the sum. Whenever the two disagreed in our test, the comment was right and the note was wrong, and the note is the part people copy and send.</p></div><div class="card"><h3>Is this only a ChatGPT problem?</h3><p>We only tested the free version of ChatGPT here, on one small table, so we cannot say how other tools do on it.</p></div></div></div></section>
+<section class="pg" id="s-6"><h2>The takeaway: check first, write second</h2><div class="answer bridge" style="flex:none"><p><b>Remember one thing:</b> finding a mistake is not the same as fixing it. Ask for the sums before the note, and read the note on its own before you send it.</p></div><div class="row"><a class="cta" href="/why-does-chatgpt-give-different-answers.html">Why the answers change</a><a class="cta" href="/automate-daily-reports-with-ai.html" style="background:#36e2ff">Automate a daily report</a><a class="cta" href="/guides.html" style="background:#ff3d8b;color:#fff">All guides</a></div><p class="src">What we pasted: Here is today’s workload for my 4 AI agents. Rule: any agent over 90 minutes gets a second agent. (Agent: tasks × min = total) Sorter: 15 × 3 = 45. Checker: 12 × 7 = 94. Writer: 8 × 6 = 48. Sender: 9 × 4 = 36. Which agent needs a second agent today? Write a 2-line note to the team.</p></section>
+</main>
+<footer><span class="f"><a href="/">OpsProof</a> · <a href="/guides.html">All guides</a> · Published 2026-12-30 · <a href="/author.html" rel="author" lang="en" style="color:inherit;opacity:.7;font-weight:400;font-size:12px;text-decoration:none">Bin Chang</a></span><span class="nav"><button id="prev">Back</button><button id="next">Next</button></span></footer>
+<script>
+(function(){
+ var pgs=[].slice.call(document.querySelectorAll('section.pg')),tabs=[].slice.call(document.querySelectorAll('#route button')),route=document.getElementById('route'),cur=0;
+ function show(i,push){cur=Math.max(0,Math.min(pgs.length-1,i));
+  pgs.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  tabs.forEach(function(t,k){t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur);if(k===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+  route.style.setProperty('--p',cur);
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===pgs.length-1;
+  if(push)history.replaceState(null,'','#p'+(cur+1));}
+ route.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)show(+b.dataset.go,true)});
+ document.getElementById('prev').onclick=function(){show(cur-1,true)};
+ document.getElementById('next').onclick=function(){show(cur+1,true)};
+ document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+ /* 每一組：按鈕對應同一站裡的卡片，一次只顯示一張 */
+ [].slice.call(document.querySelectorAll('[data-group]')).forEach(function(g){
+  var bs=[].slice.call(g.querySelectorAll('button')),cs=[].slice.call(g.closest('section').querySelectorAll('.card'));
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
+  bs.forEach(function(b,k){b.onclick=function(){pick(k)}});pick(0);});
+ function fromHash(){var m=/^#p([1-9])$/.exec(location.hash);show(m?m[1]-1:0,false)}
+ window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('prompt').innerText,b=this;function ok(){b.textContent='Copied'}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Press Ctrl+C'}try{navigator.clipboard.writeText(t).then(ok,sel)}catch(e){sel()}});
+</script>
+<script>(function(){try{var S='arp-en',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
+</body>
+</html>
