@@ -1,0 +1,4 @@
+import snd
+snd.build('/tmp/q8en.wav',12.7,9.6,10.0,[(.1+i,'tick') for i in range(4)]+[(4.1,'tock'),(5.2,'ding'),(5.55,'pop'),(7.3,'low')],(587,740,880,740,659,554,659,740),.23)
+import snd
+snd.build('/tmp/q8zh.wav',12.7,9.6,10.0,[(.1+i,'tick') for i in range(4)]+[(4.1,'tock'),(5.2,'ding'),(5.55,'pop'),(7.3,'low')],(494,587,740,587,659,784,659,587),.23)
